@@ -6,9 +6,9 @@ _tabversion = '3.10'
 
 _lr_method = 'LALR'
 
-_lr_signature = 'leftPLUSMINUSleftTIMESDIVIDEASSIGN DIVIDE DOT ESCREVA ID LEIA LPAREN MINUS NUM PLUS RPAREN STRING TIMESprogram : commandscommands : commands command\n                | commandcommand : ID ASSIGN expression DOTcommand : ESCREVA LPAREN expression RPAREN DOTcommand : ESCREVA LPAREN ID RPAREN DOTcommand : ESCREVA LPAREN STRING RPAREN DOTcommand : LEIA LPAREN ID RPAREN DOTexpression : expression PLUS expression\n                  | expression MINUS expression\n                  | expression TIMES expression\n                  | expression DIVIDE expressionexpression : NUMexpression : IDexpression : LPAREN expression RPAREN'
+_lr_signature = 'commandleftPLUSMINUSleftTIMESDIVIDEASSIGN COMMA DECLARE DIVIDE DO DOT ELSE EQ ESCREVA FALSE FOR GE GT ID IF LE LEIA LPAREN LT MINUS NE NUM PLUS RPAREN SEMI STRING TIMES TRUE WHILEcommand : DECLARE ID DOTcommand : DECLARE id_list DOTid_list : IDid_list : id_list COMMA IDcommand : ID ASSIGN expression DOTcommand : ESCREVA LPAREN expression RPAREN DOTcommand : ESCREVA LPAREN ID RPAREN DOTcommand : ESCREVA LPAREN STRING RPAREN DOTcommand : LEIA LPAREN ID RPAREN DOTcommand : IF LPAREN boolexpr RPAREN commandcommand : IF LPAREN boolexpr RPAREN command ELSE commandcommand : WHILE LPAREN boolexpr RPAREN commandcommand : DO command WHILE LPAREN boolexpr RPAREN DOTcommand : FOR LPAREN for_init SEMI boolexpr SEMI for_step RPAREN commandfor_init : ID ASSIGN expression\n                | emptyfor_step : ID ASSIGN expression\n                | emptyempty :expression : expression PLUS expression\n                  | expression MINUS expression\n                  | expression TIMES expression\n                  | expression DIVIDE expressionexpression : NUMexpression : STRINGexpression : IDexpression : LPAREN expression RPARENboolexpr : expression LT expression\n                | expression GT expression\n                | expression LE expression\n                | expression GE expression\n                | expression EQ expression\n                | expression NE expressionboolexpr : TRUEboolexpr : FALSE'
     
-_lr_action_items = {'ID':([0,2,3,7,8,9,10,14,19,20,21,22,23,34,35,36,37,],[4,4,-3,-2,11,16,18,11,-4,11,11,11,11,-5,-6,-7,-8,]),'ESCREVA':([0,2,3,7,19,34,35,36,37,],[5,5,-3,-2,-4,-5,-6,-7,-8,]),'LEIA':([0,2,3,7,19,34,35,36,37,],[6,6,-3,-2,-4,-5,-6,-7,-8,]),'$end':([1,2,3,7,19,34,35,36,37,],[0,-1,-3,-2,-4,-5,-6,-7,-8,]),'ASSIGN':([4,],[8,]),'LPAREN':([5,6,8,9,14,20,21,22,23,],[9,10,14,14,14,14,14,14,14,]),'NUM':([8,9,14,20,21,22,23,],[13,13,13,13,13,13,13,]),'STRING':([9,],[17,]),'DOT':([11,12,13,25,26,27,28,29,30,31,32,33,],[-14,19,-13,34,35,36,37,-9,-10,-11,-12,-15,]),'PLUS':([11,12,13,15,16,24,29,30,31,32,33,],[-14,20,-13,20,-14,20,-9,-10,-11,-12,-15,]),'MINUS':([11,12,13,15,16,24,29,30,31,32,33,],[-14,21,-13,21,-14,21,-9,-10,-11,-12,-15,]),'TIMES':([11,12,13,15,16,24,29,30,31,32,33,],[-14,22,-13,22,-14,22,22,22,-11,-12,-15,]),'DIVIDE':([11,12,13,15,16,24,29,30,31,32,33,],[-14,23,-13,23,-14,23,23,23,-11,-12,-15,]),'RPAREN':([11,13,15,16,17,18,24,29,30,31,32,33,],[-14,-13,25,26,27,28,33,-9,-10,-11,-12,-15,]),}
+_lr_action_items = {'DECLARE':([0,8,51,58,82,90,],[2,2,2,2,2,2,]),'ID':([0,2,8,12,13,14,15,16,18,21,26,42,43,44,45,51,52,53,54,55,56,57,58,59,60,61,82,84,90,91,],[3,10,3,22,28,30,22,22,38,40,22,22,22,22,22,3,22,22,22,22,22,22,3,22,22,22,3,88,3,22,]),'ESCREVA':([0,8,51,58,82,90,],[4,4,4,4,4,4,]),'LEIA':([0,8,51,58,82,90,],[5,5,5,5,5,5,]),'IF':([0,8,51,58,82,90,],[6,6,6,6,6,6,]),'WHILE':([0,8,17,19,20,41,51,58,67,68,69,70,71,78,82,85,86,90,92,],[7,7,36,-1,-2,-5,7,7,-6,-7,-8,-9,-10,-12,7,-11,-13,7,-14,]),'DO':([0,8,51,58,82,90,],[8,8,8,8,8,8,]),'FOR':([0,8,51,58,82,90,],[9,9,9,9,9,9,]),'$end':([1,19,20,41,67,68,69,70,71,78,85,86,92,],[0,-1,-2,-5,-6,-7,-8,-9,-10,-12,-11,-13,-14,]),'ASSIGN':([3,38,88,],[12,61,91,]),'LPAREN':([4,5,6,7,9,12,13,15,16,26,36,42,43,44,45,52,53,54,55,56,57,59,60,61,91,],[13,14,15,16,18,26,26,26,26,26,59,26,26,26,26,26,26,26,26,26,26,26,26,26,26,]),'DOT':([10,11,22,23,24,25,40,47,48,49,50,62,63,64,65,66,83,],[19,20,-26,41,-24,-25,-4,67,68,69,70,-20,-21,-22,-23,-27,86,]),'COMMA':([10,11,40,],[-3,21,-4,]),'NUM':([12,13,15,16,26,42,43,44,45,52,53,54,55,56,57,59,60,61,91,],[24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,]),'STRING':([12,13,15,16,26,42,43,44,45,52,53,54,55,56,57,59,60,61,91,],[25,29,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,]),'TRUE':([15,16,59,60,],[33,33,33,33,]),'FALSE':([15,16,59,60,],[34,34,34,34,]),'SEMI':([18,22,24,25,33,34,37,39,62,63,64,65,66,72,73,74,75,76,77,80,81,],[-19,-26,-24,-25,-34,-35,60,-16,-20,-21,-22,-23,-27,-28,-29,-30,-31,-32,-33,84,-15,]),'ELSE':([19,20,41,67,68,69,70,71,78,85,86,92,],[-1,-2,-5,-6,-7,-8,-9,82,-12,-11,-13,-14,]),'PLUS':([22,23,24,25,27,28,29,32,46,62,63,64,65,66,72,73,74,75,76,77,81,93,],[-26,42,-24,-25,42,-26,-25,42,42,-20,-21,-22,-23,-27,42,42,42,42,42,42,42,42,]),'MINUS':([22,23,24,25,27,28,29,32,46,62,63,64,65,66,72,73,74,75,76,77,81,93,],[-26,43,-24,-25,43,-26,-25,43,43,-20,-21,-22,-23,-27,43,43,43,43,43,43,43,43,]),'TIMES':([22,23,24,25,27,28,29,32,46,62,63,64,65,66,72,73,74,75,76,77,81,93,],[-26,44,-24,-25,44,-26,-25,44,44,44,44,-22,-23,-27,44,44,44,44,44,44,44,44,]),'DIVIDE':([22,23,24,25,27,28,29,32,46,62,63,64,65,66,72,73,74,75,76,77,81,93,],[-26,45,-24,-25,45,-26,-25,45,45,45,45,-22,-23,-27,45,45,45,45,45,45,45,45,]),'LT':([22,24,25,32,62,63,64,65,66,],[-26,-24,-25,52,-20,-21,-22,-23,-27,]),'GT':([22,24,25,32,62,63,64,65,66,],[-26,-24,-25,53,-20,-21,-22,-23,-27,]),'LE':([22,24,25,32,62,63,64,65,66,],[-26,-24,-25,54,-20,-21,-22,-23,-27,]),'GE':([22,24,25,32,62,63,64,65,66,],[-26,-24,-25,55,-20,-21,-22,-23,-27,]),'EQ':([22,24,25,32,62,63,64,65,66,],[-26,-24,-25,56,-20,-21,-22,-23,-27,]),'NE':([22,24,25,32,62,63,64,65,66,],[-26,-24,-25,57,-20,-21,-22,-23,-27,]),'RPAREN':([22,24,25,27,28,29,30,31,33,34,35,46,62,63,64,65,66,72,73,74,75,76,77,79,84,87,89,93,],[-26,-24,-25,47,48,49,50,51,-34,-35,58,66,-20,-21,-22,-23,-27,-28,-29,-30,-31,-32,-33,83,-19,90,-18,-17,]),}
 
 _lr_action = {}
 for _k, _v in _lr_action_items.items():
@@ -17,7 +17,7 @@ for _k, _v in _lr_action_items.items():
       _lr_action[_x][_k] = _y
 del _lr_action_items
 
-_lr_goto_items = {'program':([0,],[1,]),'commands':([0,],[2,]),'command':([0,2,],[3,7,]),'expression':([8,9,14,20,21,22,23,],[12,15,24,29,30,31,32,]),}
+_lr_goto_items = {'command':([0,8,51,58,82,90,],[1,17,71,78,85,92,]),'id_list':([2,],[11,]),'expression':([12,13,15,16,26,42,43,44,45,52,53,54,55,56,57,59,60,61,91,],[23,27,32,32,46,62,63,64,65,72,73,74,75,76,77,32,32,81,93,]),'boolexpr':([15,16,59,60,],[31,35,79,80,]),'for_init':([18,],[37,]),'empty':([18,84,],[39,89,]),'for_step':([84,],[87,]),}
 
 _lr_goto = {}
 for _k, _v in _lr_goto_items.items():
@@ -26,20 +26,40 @@ for _k, _v in _lr_goto_items.items():
        _lr_goto[_x][_k] = _y
 del _lr_goto_items
 _lr_productions = [
-  ("S' -> program","S'",1,None,None,None),
-  ('program -> commands','program',1,'p_program','parser.py',15),
-  ('commands -> commands command','commands',2,'p_commands_multiple','parser.py',19),
-  ('commands -> command','commands',1,'p_commands_multiple','parser.py',20),
-  ('command -> ID ASSIGN expression DOT','command',4,'p_command_assign','parser.py',27),
-  ('command -> ESCREVA LPAREN expression RPAREN DOT','command',5,'p_command_print_expr','parser.py',32),
-  ('command -> ESCREVA LPAREN ID RPAREN DOT','command',5,'p_command_print_id','parser.py',37),
-  ('command -> ESCREVA LPAREN STRING RPAREN DOT','command',5,'p_command_print_string','parser.py',45),
-  ('command -> LEIA LPAREN ID RPAREN DOT','command',5,'p_command_input','parser.py',51),
-  ('expression -> expression PLUS expression','expression',3,'p_expression_binop','parser.py',60),
-  ('expression -> expression MINUS expression','expression',3,'p_expression_binop','parser.py',61),
-  ('expression -> expression TIMES expression','expression',3,'p_expression_binop','parser.py',62),
-  ('expression -> expression DIVIDE expression','expression',3,'p_expression_binop','parser.py',63),
-  ('expression -> NUM','expression',1,'p_expression_num','parser.py',70),
-  ('expression -> ID','expression',1,'p_expression_id','parser.py',74),
-  ('expression -> LPAREN expression RPAREN','expression',3,'p_expression_group','parser.py',82),
+  ("S' -> command","S'",1,None,None,None),
+  ('command -> DECLARE ID DOT','command',3,'p_command_declare_single','sintatico.py',28),
+  ('command -> DECLARE id_list DOT','command',3,'p_command_declare_list','sintatico.py',33),
+  ('id_list -> ID','id_list',1,'p_id_list_first','sintatico.py',38),
+  ('id_list -> id_list COMMA ID','id_list',3,'p_id_list_more','sintatico.py',42),
+  ('command -> ID ASSIGN expression DOT','command',4,'p_command_assign','sintatico.py',46),
+  ('command -> ESCREVA LPAREN expression RPAREN DOT','command',5,'p_command_print_expr','sintatico.py',57),
+  ('command -> ESCREVA LPAREN ID RPAREN DOT','command',5,'p_command_print_id','sintatico.py',62),
+  ('command -> ESCREVA LPAREN STRING RPAREN DOT','command',5,'p_command_print_string','sintatico.py',72),
+  ('command -> LEIA LPAREN ID RPAREN DOT','command',5,'p_command_input','sintatico.py',77),
+  ('command -> IF LPAREN boolexpr RPAREN command','command',5,'p_command_if','sintatico.py',92),
+  ('command -> IF LPAREN boolexpr RPAREN command ELSE command','command',7,'p_command_if_else','sintatico.py',98),
+  ('command -> WHILE LPAREN boolexpr RPAREN command','command',5,'p_command_while','sintatico.py',104),
+  ('command -> DO command WHILE LPAREN boolexpr RPAREN DOT','command',7,'p_command_do_while','sintatico.py',113),
+  ('command -> FOR LPAREN for_init SEMI boolexpr SEMI for_step RPAREN command','command',9,'p_command_for','sintatico.py',124),
+  ('for_init -> ID ASSIGN expression','for_init',3,'p_for_init','sintatico.py',134),
+  ('for_init -> empty','for_init',1,'p_for_init','sintatico.py',135),
+  ('for_step -> ID ASSIGN expression','for_step',3,'p_for_step','sintatico.py',143),
+  ('for_step -> empty','for_step',1,'p_for_step','sintatico.py',144),
+  ('empty -> <empty>','empty',0,'p_empty','sintatico.py',152),
+  ('expression -> expression PLUS expression','expression',3,'p_expression_binop','sintatico.py',158),
+  ('expression -> expression MINUS expression','expression',3,'p_expression_binop','sintatico.py',159),
+  ('expression -> expression TIMES expression','expression',3,'p_expression_binop','sintatico.py',160),
+  ('expression -> expression DIVIDE expression','expression',3,'p_expression_binop','sintatico.py',161),
+  ('expression -> NUM','expression',1,'p_expression_num','sintatico.py',168),
+  ('expression -> STRING','expression',1,'p_expression_string','sintatico.py',172),
+  ('expression -> ID','expression',1,'p_expression_id','sintatico.py',176),
+  ('expression -> LPAREN expression RPAREN','expression',3,'p_expression_group','sintatico.py',184),
+  ('boolexpr -> expression LT expression','boolexpr',3,'p_boolexpr_rel','sintatico.py',190),
+  ('boolexpr -> expression GT expression','boolexpr',3,'p_boolexpr_rel','sintatico.py',191),
+  ('boolexpr -> expression LE expression','boolexpr',3,'p_boolexpr_rel','sintatico.py',192),
+  ('boolexpr -> expression GE expression','boolexpr',3,'p_boolexpr_rel','sintatico.py',193),
+  ('boolexpr -> expression EQ expression','boolexpr',3,'p_boolexpr_rel','sintatico.py',194),
+  ('boolexpr -> expression NE expression','boolexpr',3,'p_boolexpr_rel','sintatico.py',195),
+  ('boolexpr -> TRUE','boolexpr',1,'p_boolexpr_true','sintatico.py',208),
+  ('boolexpr -> FALSE','boolexpr',1,'p_boolexpr_false','sintatico.py',212),
 ]
