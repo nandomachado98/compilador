@@ -3,11 +3,11 @@ from sintatico import parser
 
 print("=== Mini Compilador ===")
 print("Digite um programa. Use '.' para finalizar cada comando.")
-print("Exemplo:")
-print('a := 3.5.')
-print('b := 2.')
-print('c := a * b + (a - b).')
-print('escreva(c).')
+print("Exemplos:")
+print('declare a.')
+print('a := 0.')
+print('for (a:=0; a<3; a:=a+1) escreva(a).')
+print('do escreva(a). while (a<3).')
 
 while True:
     try:
@@ -16,4 +16,6 @@ while True:
         break
     if not line:
         continue
-    parser.parse(line, lexer=lexer)   # 🔹 interpreta e executa na hora
+    cmd = parser.parse(line, lexer=lexer)  # retorna thunk
+    if callable(cmd):
+        cmd()

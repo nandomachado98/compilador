@@ -2,626 +2,1462 @@ Created by PLY version 3.11 (http://www.dabeaz.com/ply)
 
 Grammar
 
-Rule 0     S' -> program
-Rule 1     program -> commands
-Rule 2     commands -> commands command
-Rule 3     commands -> command
-Rule 4     command -> ID ASSIGN expression DOT
-Rule 5     command -> ESCREVA LPAREN expression RPAREN DOT
-Rule 6     command -> ESCREVA LPAREN ID RPAREN DOT
-Rule 7     command -> ESCREVA LPAREN STRING RPAREN DOT
-Rule 8     command -> LEIA LPAREN ID RPAREN DOT
-Rule 9     command -> DECLARE ID DOT
-Rule 10    command -> DECLARE id_list DOT
-Rule 11    id_list -> ID
-Rule 12    id_list -> id_list COMMA ID
-Rule 13    expression -> expression PLUS expression
-Rule 14    expression -> expression MINUS expression
-Rule 15    expression -> expression TIMES expression
-Rule 16    expression -> expression DIVIDE expression
-Rule 17    expression -> NUM
-Rule 18    expression -> ID
-Rule 19    expression -> LPAREN expression RPAREN
+Rule 0     S' -> command
+Rule 1     command -> DECLARE ID DOT
+Rule 2     command -> DECLARE id_list DOT
+Rule 3     id_list -> ID
+Rule 4     id_list -> id_list COMMA ID
+Rule 5     command -> ID ASSIGN expression DOT
+Rule 6     command -> ESCREVA LPAREN expression RPAREN DOT
+Rule 7     command -> ESCREVA LPAREN ID RPAREN DOT
+Rule 8     command -> ESCREVA LPAREN STRING RPAREN DOT
+Rule 9     command -> LEIA LPAREN ID RPAREN DOT
+Rule 10    command -> IF LPAREN boolexpr RPAREN command
+Rule 11    command -> IF LPAREN boolexpr RPAREN command ELSE command
+Rule 12    command -> WHILE LPAREN boolexpr RPAREN command
+Rule 13    command -> DO command WHILE LPAREN boolexpr RPAREN DOT
+Rule 14    command -> FOR LPAREN for_init SEMI boolexpr SEMI for_step RPAREN command
+Rule 15    for_init -> ID ASSIGN expression
+Rule 16    for_init -> empty
+Rule 17    for_step -> ID ASSIGN expression
+Rule 18    for_step -> empty
+Rule 19    empty -> <empty>
+Rule 20    expression -> expression PLUS expression
+Rule 21    expression -> expression MINUS expression
+Rule 22    expression -> expression TIMES expression
+Rule 23    expression -> expression DIVIDE expression
+Rule 24    expression -> NUM
+Rule 25    expression -> STRING
+Rule 26    expression -> ID
+Rule 27    expression -> LPAREN expression RPAREN
+Rule 28    boolexpr -> expression LT expression
+Rule 29    boolexpr -> expression GT expression
+Rule 30    boolexpr -> expression LE expression
+Rule 31    boolexpr -> expression GE expression
+Rule 32    boolexpr -> expression EQ expression
+Rule 33    boolexpr -> expression NE expression
+Rule 34    boolexpr -> TRUE
+Rule 35    boolexpr -> FALSE
 
 Terminals, with rules where they appear
 
-ASSIGN               : 4
-COMMA                : 12
-DECLARE              : 9 10
-DIVIDE               : 16
-DOT                  : 4 5 6 7 8 9 10
-ESCREVA              : 5 6 7
-ID                   : 4 6 8 9 11 12 18
-LEIA                 : 8
-LPAREN               : 5 6 7 8 19
-MINUS                : 14
-NUM                  : 17
-PLUS                 : 13
-RPAREN               : 5 6 7 8 19
-STRING               : 7
-TIMES                : 15
+ASSIGN               : 5 15 17
+COMMA                : 4
+DECLARE              : 1 2
+DIVIDE               : 23
+DO                   : 13
+DOT                  : 1 2 5 6 7 8 9 13
+ELSE                 : 11
+EQ                   : 32
+ESCREVA              : 6 7 8
+FALSE                : 35
+FOR                  : 14
+GE                   : 31
+GT                   : 29
+ID                   : 1 3 4 5 7 9 15 17 26
+IF                   : 10 11
+LE                   : 30
+LEIA                 : 9
+LPAREN               : 6 7 8 9 10 11 12 13 14 27
+LT                   : 28
+MINUS                : 21
+NE                   : 33
+NUM                  : 24
+PLUS                 : 20
+RPAREN               : 6 7 8 9 10 11 12 13 14 27
+SEMI                 : 14 14
+STRING               : 8 25
+TIMES                : 22
+TRUE                 : 34
+WHILE                : 12 13
 error                : 
 
 Nonterminals, with rules where they appear
 
-command              : 2 3
-commands             : 1 2
-expression           : 4 5 13 13 14 14 15 15 16 16 19
-id_list              : 10 12
-program              : 0
+boolexpr             : 10 11 12 13 14
+command              : 10 11 11 12 13 14 0
+empty                : 16 18
+expression           : 5 6 15 17 20 20 21 21 22 22 23 23 27 28 28 29 29 30 30 31 31 32 32 33 33
+for_init             : 14
+for_step             : 14
+id_list              : 2 4
 
 Parsing method: LALR
 
 state 0
 
-    (0) S' -> . program
-    (1) program -> . commands
-    (2) commands -> . commands command
-    (3) commands -> . command
-    (4) command -> . ID ASSIGN expression DOT
-    (5) command -> . ESCREVA LPAREN expression RPAREN DOT
-    (6) command -> . ESCREVA LPAREN ID RPAREN DOT
-    (7) command -> . ESCREVA LPAREN STRING RPAREN DOT
-    (8) command -> . LEIA LPAREN ID RPAREN DOT
-    (9) command -> . DECLARE ID DOT
-    (10) command -> . DECLARE id_list DOT
+    (0) S' -> . command
+    (1) command -> . DECLARE ID DOT
+    (2) command -> . DECLARE id_list DOT
+    (5) command -> . ID ASSIGN expression DOT
+    (6) command -> . ESCREVA LPAREN expression RPAREN DOT
+    (7) command -> . ESCREVA LPAREN ID RPAREN DOT
+    (8) command -> . ESCREVA LPAREN STRING RPAREN DOT
+    (9) command -> . LEIA LPAREN ID RPAREN DOT
+    (10) command -> . IF LPAREN boolexpr RPAREN command
+    (11) command -> . IF LPAREN boolexpr RPAREN command ELSE command
+    (12) command -> . WHILE LPAREN boolexpr RPAREN command
+    (13) command -> . DO command WHILE LPAREN boolexpr RPAREN DOT
+    (14) command -> . FOR LPAREN for_init SEMI boolexpr SEMI for_step RPAREN command
 
-    ID              shift and go to state 4
-    ESCREVA         shift and go to state 5
-    LEIA            shift and go to state 6
-    DECLARE         shift and go to state 7
+    DECLARE         shift and go to state 2
+    ID              shift and go to state 3
+    ESCREVA         shift and go to state 4
+    LEIA            shift and go to state 5
+    IF              shift and go to state 6
+    WHILE           shift and go to state 7
+    DO              shift and go to state 8
+    FOR             shift and go to state 9
 
-    program                        shift and go to state 1
-    commands                       shift and go to state 2
-    command                        shift and go to state 3
+    command                        shift and go to state 1
 
 state 1
 
-    (0) S' -> program .
+    (0) S' -> command .
 
 
 
 state 2
 
-    (1) program -> commands .
-    (2) commands -> commands . command
-    (4) command -> . ID ASSIGN expression DOT
-    (5) command -> . ESCREVA LPAREN expression RPAREN DOT
-    (6) command -> . ESCREVA LPAREN ID RPAREN DOT
-    (7) command -> . ESCREVA LPAREN STRING RPAREN DOT
-    (8) command -> . LEIA LPAREN ID RPAREN DOT
-    (9) command -> . DECLARE ID DOT
-    (10) command -> . DECLARE id_list DOT
+    (1) command -> DECLARE . ID DOT
+    (2) command -> DECLARE . id_list DOT
+    (3) id_list -> . ID
+    (4) id_list -> . id_list COMMA ID
 
-    $end            reduce using rule 1 (program -> commands .)
-    ID              shift and go to state 4
-    ESCREVA         shift and go to state 5
-    LEIA            shift and go to state 6
-    DECLARE         shift and go to state 7
+    ID              shift and go to state 10
 
-    command                        shift and go to state 8
+    id_list                        shift and go to state 11
 
 state 3
 
-    (3) commands -> command .
+    (5) command -> ID . ASSIGN expression DOT
 
-    ID              reduce using rule 3 (commands -> command .)
-    ESCREVA         reduce using rule 3 (commands -> command .)
-    LEIA            reduce using rule 3 (commands -> command .)
-    DECLARE         reduce using rule 3 (commands -> command .)
-    $end            reduce using rule 3 (commands -> command .)
+    ASSIGN          shift and go to state 12
 
 
 state 4
 
-    (4) command -> ID . ASSIGN expression DOT
+    (6) command -> ESCREVA . LPAREN expression RPAREN DOT
+    (7) command -> ESCREVA . LPAREN ID RPAREN DOT
+    (8) command -> ESCREVA . LPAREN STRING RPAREN DOT
 
-    ASSIGN          shift and go to state 9
+    LPAREN          shift and go to state 13
 
 
 state 5
 
-    (5) command -> ESCREVA . LPAREN expression RPAREN DOT
-    (6) command -> ESCREVA . LPAREN ID RPAREN DOT
-    (7) command -> ESCREVA . LPAREN STRING RPAREN DOT
+    (9) command -> LEIA . LPAREN ID RPAREN DOT
 
-    LPAREN          shift and go to state 10
+    LPAREN          shift and go to state 14
 
 
 state 6
 
-    (8) command -> LEIA . LPAREN ID RPAREN DOT
+    (10) command -> IF . LPAREN boolexpr RPAREN command
+    (11) command -> IF . LPAREN boolexpr RPAREN command ELSE command
 
-    LPAREN          shift and go to state 11
+    LPAREN          shift and go to state 15
 
 
 state 7
 
-    (9) command -> DECLARE . ID DOT
-    (10) command -> DECLARE . id_list DOT
-    (11) id_list -> . ID
-    (12) id_list -> . id_list COMMA ID
+    (12) command -> WHILE . LPAREN boolexpr RPAREN command
 
-    ID              shift and go to state 12
+    LPAREN          shift and go to state 16
 
-    id_list                        shift and go to state 13
 
 state 8
 
-    (2) commands -> commands command .
+    (13) command -> DO . command WHILE LPAREN boolexpr RPAREN DOT
+    (1) command -> . DECLARE ID DOT
+    (2) command -> . DECLARE id_list DOT
+    (5) command -> . ID ASSIGN expression DOT
+    (6) command -> . ESCREVA LPAREN expression RPAREN DOT
+    (7) command -> . ESCREVA LPAREN ID RPAREN DOT
+    (8) command -> . ESCREVA LPAREN STRING RPAREN DOT
+    (9) command -> . LEIA LPAREN ID RPAREN DOT
+    (10) command -> . IF LPAREN boolexpr RPAREN command
+    (11) command -> . IF LPAREN boolexpr RPAREN command ELSE command
+    (12) command -> . WHILE LPAREN boolexpr RPAREN command
+    (13) command -> . DO command WHILE LPAREN boolexpr RPAREN DOT
+    (14) command -> . FOR LPAREN for_init SEMI boolexpr SEMI for_step RPAREN command
 
-    ID              reduce using rule 2 (commands -> commands command .)
-    ESCREVA         reduce using rule 2 (commands -> commands command .)
-    LEIA            reduce using rule 2 (commands -> commands command .)
-    DECLARE         reduce using rule 2 (commands -> commands command .)
-    $end            reduce using rule 2 (commands -> commands command .)
+    DECLARE         shift and go to state 2
+    ID              shift and go to state 3
+    ESCREVA         shift and go to state 4
+    LEIA            shift and go to state 5
+    IF              shift and go to state 6
+    WHILE           shift and go to state 7
+    DO              shift and go to state 8
+    FOR             shift and go to state 9
 
+    command                        shift and go to state 17
 
 state 9
 
-    (4) command -> ID ASSIGN . expression DOT
-    (13) expression -> . expression PLUS expression
-    (14) expression -> . expression MINUS expression
-    (15) expression -> . expression TIMES expression
-    (16) expression -> . expression DIVIDE expression
-    (17) expression -> . NUM
-    (18) expression -> . ID
-    (19) expression -> . LPAREN expression RPAREN
+    (14) command -> FOR . LPAREN for_init SEMI boolexpr SEMI for_step RPAREN command
 
-    NUM             shift and go to state 16
-    ID              shift and go to state 14
-    LPAREN          shift and go to state 17
+    LPAREN          shift and go to state 18
 
-    expression                     shift and go to state 15
 
 state 10
 
-    (5) command -> ESCREVA LPAREN . expression RPAREN DOT
-    (6) command -> ESCREVA LPAREN . ID RPAREN DOT
-    (7) command -> ESCREVA LPAREN . STRING RPAREN DOT
-    (13) expression -> . expression PLUS expression
-    (14) expression -> . expression MINUS expression
-    (15) expression -> . expression TIMES expression
-    (16) expression -> . expression DIVIDE expression
-    (17) expression -> . NUM
-    (18) expression -> . ID
-    (19) expression -> . LPAREN expression RPAREN
+    (1) command -> DECLARE ID . DOT
+    (3) id_list -> ID .
 
-    ID              shift and go to state 19
-    STRING          shift and go to state 20
-    NUM             shift and go to state 16
-    LPAREN          shift and go to state 17
+  ! shift/reduce conflict for DOT resolved as shift
+    DOT             shift and go to state 19
+    COMMA           reduce using rule 3 (id_list -> ID .)
 
-    expression                     shift and go to state 18
+  ! DOT             [ reduce using rule 3 (id_list -> ID .) ]
+
 
 state 11
 
-    (8) command -> LEIA LPAREN . ID RPAREN DOT
+    (2) command -> DECLARE id_list . DOT
+    (4) id_list -> id_list . COMMA ID
 
-    ID              shift and go to state 21
+    DOT             shift and go to state 20
+    COMMA           shift and go to state 21
 
 
 state 12
 
-    (9) command -> DECLARE ID . DOT
-    (11) id_list -> ID .
+    (5) command -> ID ASSIGN . expression DOT
+    (20) expression -> . expression PLUS expression
+    (21) expression -> . expression MINUS expression
+    (22) expression -> . expression TIMES expression
+    (23) expression -> . expression DIVIDE expression
+    (24) expression -> . NUM
+    (25) expression -> . STRING
+    (26) expression -> . ID
+    (27) expression -> . LPAREN expression RPAREN
 
-  ! shift/reduce conflict for DOT resolved as shift
-    DOT             shift and go to state 22
-    COMMA           reduce using rule 11 (id_list -> ID .)
+    NUM             shift and go to state 24
+    STRING          shift and go to state 25
+    ID              shift and go to state 22
+    LPAREN          shift and go to state 26
 
-  ! DOT             [ reduce using rule 11 (id_list -> ID .) ]
-
+    expression                     shift and go to state 23
 
 state 13
 
-    (10) command -> DECLARE id_list . DOT
-    (12) id_list -> id_list . COMMA ID
+    (6) command -> ESCREVA LPAREN . expression RPAREN DOT
+    (7) command -> ESCREVA LPAREN . ID RPAREN DOT
+    (8) command -> ESCREVA LPAREN . STRING RPAREN DOT
+    (20) expression -> . expression PLUS expression
+    (21) expression -> . expression MINUS expression
+    (22) expression -> . expression TIMES expression
+    (23) expression -> . expression DIVIDE expression
+    (24) expression -> . NUM
+    (25) expression -> . STRING
+    (26) expression -> . ID
+    (27) expression -> . LPAREN expression RPAREN
 
-    DOT             shift and go to state 23
-    COMMA           shift and go to state 24
+    ID              shift and go to state 28
+    STRING          shift and go to state 29
+    NUM             shift and go to state 24
+    LPAREN          shift and go to state 26
 
+    expression                     shift and go to state 27
 
 state 14
 
-    (18) expression -> ID .
+    (9) command -> LEIA LPAREN . ID RPAREN DOT
 
-    DOT             reduce using rule 18 (expression -> ID .)
-    PLUS            reduce using rule 18 (expression -> ID .)
-    MINUS           reduce using rule 18 (expression -> ID .)
-    TIMES           reduce using rule 18 (expression -> ID .)
-    DIVIDE          reduce using rule 18 (expression -> ID .)
-    RPAREN          reduce using rule 18 (expression -> ID .)
+    ID              shift and go to state 30
 
 
 state 15
 
-    (4) command -> ID ASSIGN expression . DOT
-    (13) expression -> expression . PLUS expression
-    (14) expression -> expression . MINUS expression
-    (15) expression -> expression . TIMES expression
-    (16) expression -> expression . DIVIDE expression
+    (10) command -> IF LPAREN . boolexpr RPAREN command
+    (11) command -> IF LPAREN . boolexpr RPAREN command ELSE command
+    (28) boolexpr -> . expression LT expression
+    (29) boolexpr -> . expression GT expression
+    (30) boolexpr -> . expression LE expression
+    (31) boolexpr -> . expression GE expression
+    (32) boolexpr -> . expression EQ expression
+    (33) boolexpr -> . expression NE expression
+    (34) boolexpr -> . TRUE
+    (35) boolexpr -> . FALSE
+    (20) expression -> . expression PLUS expression
+    (21) expression -> . expression MINUS expression
+    (22) expression -> . expression TIMES expression
+    (23) expression -> . expression DIVIDE expression
+    (24) expression -> . NUM
+    (25) expression -> . STRING
+    (26) expression -> . ID
+    (27) expression -> . LPAREN expression RPAREN
 
-    DOT             shift and go to state 25
-    PLUS            shift and go to state 26
-    MINUS           shift and go to state 27
-    TIMES           shift and go to state 28
-    DIVIDE          shift and go to state 29
+    TRUE            shift and go to state 33
+    FALSE           shift and go to state 34
+    NUM             shift and go to state 24
+    STRING          shift and go to state 25
+    ID              shift and go to state 22
+    LPAREN          shift and go to state 26
 
+    boolexpr                       shift and go to state 31
+    expression                     shift and go to state 32
 
 state 16
 
-    (17) expression -> NUM .
+    (12) command -> WHILE LPAREN . boolexpr RPAREN command
+    (28) boolexpr -> . expression LT expression
+    (29) boolexpr -> . expression GT expression
+    (30) boolexpr -> . expression LE expression
+    (31) boolexpr -> . expression GE expression
+    (32) boolexpr -> . expression EQ expression
+    (33) boolexpr -> . expression NE expression
+    (34) boolexpr -> . TRUE
+    (35) boolexpr -> . FALSE
+    (20) expression -> . expression PLUS expression
+    (21) expression -> . expression MINUS expression
+    (22) expression -> . expression TIMES expression
+    (23) expression -> . expression DIVIDE expression
+    (24) expression -> . NUM
+    (25) expression -> . STRING
+    (26) expression -> . ID
+    (27) expression -> . LPAREN expression RPAREN
 
-    DOT             reduce using rule 17 (expression -> NUM .)
-    PLUS            reduce using rule 17 (expression -> NUM .)
-    MINUS           reduce using rule 17 (expression -> NUM .)
-    TIMES           reduce using rule 17 (expression -> NUM .)
-    DIVIDE          reduce using rule 17 (expression -> NUM .)
-    RPAREN          reduce using rule 17 (expression -> NUM .)
+    TRUE            shift and go to state 33
+    FALSE           shift and go to state 34
+    NUM             shift and go to state 24
+    STRING          shift and go to state 25
+    ID              shift and go to state 22
+    LPAREN          shift and go to state 26
 
+    boolexpr                       shift and go to state 35
+    expression                     shift and go to state 32
 
 state 17
 
-    (19) expression -> LPAREN . expression RPAREN
-    (13) expression -> . expression PLUS expression
-    (14) expression -> . expression MINUS expression
-    (15) expression -> . expression TIMES expression
-    (16) expression -> . expression DIVIDE expression
-    (17) expression -> . NUM
-    (18) expression -> . ID
-    (19) expression -> . LPAREN expression RPAREN
+    (13) command -> DO command . WHILE LPAREN boolexpr RPAREN DOT
 
-    NUM             shift and go to state 16
-    ID              shift and go to state 14
-    LPAREN          shift and go to state 17
+    WHILE           shift and go to state 36
 
-    expression                     shift and go to state 30
 
 state 18
 
-    (5) command -> ESCREVA LPAREN expression . RPAREN DOT
-    (13) expression -> expression . PLUS expression
-    (14) expression -> expression . MINUS expression
-    (15) expression -> expression . TIMES expression
-    (16) expression -> expression . DIVIDE expression
+    (14) command -> FOR LPAREN . for_init SEMI boolexpr SEMI for_step RPAREN command
+    (15) for_init -> . ID ASSIGN expression
+    (16) for_init -> . empty
+    (19) empty -> .
 
-    RPAREN          shift and go to state 31
-    PLUS            shift and go to state 26
-    MINUS           shift and go to state 27
-    TIMES           shift and go to state 28
-    DIVIDE          shift and go to state 29
+    ID              shift and go to state 38
+    SEMI            reduce using rule 19 (empty -> .)
 
+    for_init                       shift and go to state 37
+    empty                          shift and go to state 39
 
 state 19
 
-    (6) command -> ESCREVA LPAREN ID . RPAREN DOT
-    (18) expression -> ID .
+    (1) command -> DECLARE ID DOT .
 
-  ! shift/reduce conflict for RPAREN resolved as shift
-    RPAREN          shift and go to state 32
-    PLUS            reduce using rule 18 (expression -> ID .)
-    MINUS           reduce using rule 18 (expression -> ID .)
-    TIMES           reduce using rule 18 (expression -> ID .)
-    DIVIDE          reduce using rule 18 (expression -> ID .)
-
-  ! RPAREN          [ reduce using rule 18 (expression -> ID .) ]
+    $end            reduce using rule 1 (command -> DECLARE ID DOT .)
+    WHILE           reduce using rule 1 (command -> DECLARE ID DOT .)
+    ELSE            reduce using rule 1 (command -> DECLARE ID DOT .)
 
 
 state 20
 
-    (7) command -> ESCREVA LPAREN STRING . RPAREN DOT
+    (2) command -> DECLARE id_list DOT .
 
-    RPAREN          shift and go to state 33
+    $end            reduce using rule 2 (command -> DECLARE id_list DOT .)
+    WHILE           reduce using rule 2 (command -> DECLARE id_list DOT .)
+    ELSE            reduce using rule 2 (command -> DECLARE id_list DOT .)
 
 
 state 21
 
-    (8) command -> LEIA LPAREN ID . RPAREN DOT
+    (4) id_list -> id_list COMMA . ID
 
-    RPAREN          shift and go to state 34
+    ID              shift and go to state 40
 
 
 state 22
 
-    (9) command -> DECLARE ID DOT .
+    (26) expression -> ID .
 
-    ID              reduce using rule 9 (command -> DECLARE ID DOT .)
-    ESCREVA         reduce using rule 9 (command -> DECLARE ID DOT .)
-    LEIA            reduce using rule 9 (command -> DECLARE ID DOT .)
-    DECLARE         reduce using rule 9 (command -> DECLARE ID DOT .)
-    $end            reduce using rule 9 (command -> DECLARE ID DOT .)
+    DOT             reduce using rule 26 (expression -> ID .)
+    PLUS            reduce using rule 26 (expression -> ID .)
+    MINUS           reduce using rule 26 (expression -> ID .)
+    TIMES           reduce using rule 26 (expression -> ID .)
+    DIVIDE          reduce using rule 26 (expression -> ID .)
+    LT              reduce using rule 26 (expression -> ID .)
+    GT              reduce using rule 26 (expression -> ID .)
+    LE              reduce using rule 26 (expression -> ID .)
+    GE              reduce using rule 26 (expression -> ID .)
+    EQ              reduce using rule 26 (expression -> ID .)
+    NE              reduce using rule 26 (expression -> ID .)
+    RPAREN          reduce using rule 26 (expression -> ID .)
+    SEMI            reduce using rule 26 (expression -> ID .)
 
 
 state 23
 
-    (10) command -> DECLARE id_list DOT .
+    (5) command -> ID ASSIGN expression . DOT
+    (20) expression -> expression . PLUS expression
+    (21) expression -> expression . MINUS expression
+    (22) expression -> expression . TIMES expression
+    (23) expression -> expression . DIVIDE expression
 
-    ID              reduce using rule 10 (command -> DECLARE id_list DOT .)
-    ESCREVA         reduce using rule 10 (command -> DECLARE id_list DOT .)
-    LEIA            reduce using rule 10 (command -> DECLARE id_list DOT .)
-    DECLARE         reduce using rule 10 (command -> DECLARE id_list DOT .)
-    $end            reduce using rule 10 (command -> DECLARE id_list DOT .)
+    DOT             shift and go to state 41
+    PLUS            shift and go to state 42
+    MINUS           shift and go to state 43
+    TIMES           shift and go to state 44
+    DIVIDE          shift and go to state 45
 
 
 state 24
 
-    (12) id_list -> id_list COMMA . ID
+    (24) expression -> NUM .
 
-    ID              shift and go to state 35
+    DOT             reduce using rule 24 (expression -> NUM .)
+    PLUS            reduce using rule 24 (expression -> NUM .)
+    MINUS           reduce using rule 24 (expression -> NUM .)
+    TIMES           reduce using rule 24 (expression -> NUM .)
+    DIVIDE          reduce using rule 24 (expression -> NUM .)
+    RPAREN          reduce using rule 24 (expression -> NUM .)
+    LT              reduce using rule 24 (expression -> NUM .)
+    GT              reduce using rule 24 (expression -> NUM .)
+    LE              reduce using rule 24 (expression -> NUM .)
+    GE              reduce using rule 24 (expression -> NUM .)
+    EQ              reduce using rule 24 (expression -> NUM .)
+    NE              reduce using rule 24 (expression -> NUM .)
+    SEMI            reduce using rule 24 (expression -> NUM .)
 
 
 state 25
 
-    (4) command -> ID ASSIGN expression DOT .
+    (25) expression -> STRING .
 
-    ID              reduce using rule 4 (command -> ID ASSIGN expression DOT .)
-    ESCREVA         reduce using rule 4 (command -> ID ASSIGN expression DOT .)
-    LEIA            reduce using rule 4 (command -> ID ASSIGN expression DOT .)
-    DECLARE         reduce using rule 4 (command -> ID ASSIGN expression DOT .)
-    $end            reduce using rule 4 (command -> ID ASSIGN expression DOT .)
+    DOT             reduce using rule 25 (expression -> STRING .)
+    PLUS            reduce using rule 25 (expression -> STRING .)
+    MINUS           reduce using rule 25 (expression -> STRING .)
+    TIMES           reduce using rule 25 (expression -> STRING .)
+    DIVIDE          reduce using rule 25 (expression -> STRING .)
+    LT              reduce using rule 25 (expression -> STRING .)
+    GT              reduce using rule 25 (expression -> STRING .)
+    LE              reduce using rule 25 (expression -> STRING .)
+    GE              reduce using rule 25 (expression -> STRING .)
+    EQ              reduce using rule 25 (expression -> STRING .)
+    NE              reduce using rule 25 (expression -> STRING .)
+    RPAREN          reduce using rule 25 (expression -> STRING .)
+    SEMI            reduce using rule 25 (expression -> STRING .)
 
 
 state 26
 
-    (13) expression -> expression PLUS . expression
-    (13) expression -> . expression PLUS expression
-    (14) expression -> . expression MINUS expression
-    (15) expression -> . expression TIMES expression
-    (16) expression -> . expression DIVIDE expression
-    (17) expression -> . NUM
-    (18) expression -> . ID
-    (19) expression -> . LPAREN expression RPAREN
+    (27) expression -> LPAREN . expression RPAREN
+    (20) expression -> . expression PLUS expression
+    (21) expression -> . expression MINUS expression
+    (22) expression -> . expression TIMES expression
+    (23) expression -> . expression DIVIDE expression
+    (24) expression -> . NUM
+    (25) expression -> . STRING
+    (26) expression -> . ID
+    (27) expression -> . LPAREN expression RPAREN
 
-    NUM             shift and go to state 16
-    ID              shift and go to state 14
-    LPAREN          shift and go to state 17
+    NUM             shift and go to state 24
+    STRING          shift and go to state 25
+    ID              shift and go to state 22
+    LPAREN          shift and go to state 26
 
-    expression                     shift and go to state 36
+    expression                     shift and go to state 46
 
 state 27
 
-    (14) expression -> expression MINUS . expression
-    (13) expression -> . expression PLUS expression
-    (14) expression -> . expression MINUS expression
-    (15) expression -> . expression TIMES expression
-    (16) expression -> . expression DIVIDE expression
-    (17) expression -> . NUM
-    (18) expression -> . ID
-    (19) expression -> . LPAREN expression RPAREN
+    (6) command -> ESCREVA LPAREN expression . RPAREN DOT
+    (20) expression -> expression . PLUS expression
+    (21) expression -> expression . MINUS expression
+    (22) expression -> expression . TIMES expression
+    (23) expression -> expression . DIVIDE expression
 
-    NUM             shift and go to state 16
-    ID              shift and go to state 14
-    LPAREN          shift and go to state 17
+    RPAREN          shift and go to state 47
+    PLUS            shift and go to state 42
+    MINUS           shift and go to state 43
+    TIMES           shift and go to state 44
+    DIVIDE          shift and go to state 45
 
-    expression                     shift and go to state 37
 
 state 28
 
-    (15) expression -> expression TIMES . expression
-    (13) expression -> . expression PLUS expression
-    (14) expression -> . expression MINUS expression
-    (15) expression -> . expression TIMES expression
-    (16) expression -> . expression DIVIDE expression
-    (17) expression -> . NUM
-    (18) expression -> . ID
-    (19) expression -> . LPAREN expression RPAREN
+    (7) command -> ESCREVA LPAREN ID . RPAREN DOT
+    (26) expression -> ID .
 
-    NUM             shift and go to state 16
-    ID              shift and go to state 14
-    LPAREN          shift and go to state 17
+  ! shift/reduce conflict for RPAREN resolved as shift
+    RPAREN          shift and go to state 48
+    PLUS            reduce using rule 26 (expression -> ID .)
+    MINUS           reduce using rule 26 (expression -> ID .)
+    TIMES           reduce using rule 26 (expression -> ID .)
+    DIVIDE          reduce using rule 26 (expression -> ID .)
 
-    expression                     shift and go to state 38
+  ! RPAREN          [ reduce using rule 26 (expression -> ID .) ]
+
 
 state 29
 
-    (16) expression -> expression DIVIDE . expression
-    (13) expression -> . expression PLUS expression
-    (14) expression -> . expression MINUS expression
-    (15) expression -> . expression TIMES expression
-    (16) expression -> . expression DIVIDE expression
-    (17) expression -> . NUM
-    (18) expression -> . ID
-    (19) expression -> . LPAREN expression RPAREN
+    (8) command -> ESCREVA LPAREN STRING . RPAREN DOT
+    (25) expression -> STRING .
 
-    NUM             shift and go to state 16
-    ID              shift and go to state 14
-    LPAREN          shift and go to state 17
+  ! shift/reduce conflict for RPAREN resolved as shift
+    RPAREN          shift and go to state 49
+    PLUS            reduce using rule 25 (expression -> STRING .)
+    MINUS           reduce using rule 25 (expression -> STRING .)
+    TIMES           reduce using rule 25 (expression -> STRING .)
+    DIVIDE          reduce using rule 25 (expression -> STRING .)
 
-    expression                     shift and go to state 39
+  ! RPAREN          [ reduce using rule 25 (expression -> STRING .) ]
+
 
 state 30
 
-    (19) expression -> LPAREN expression . RPAREN
-    (13) expression -> expression . PLUS expression
-    (14) expression -> expression . MINUS expression
-    (15) expression -> expression . TIMES expression
-    (16) expression -> expression . DIVIDE expression
+    (9) command -> LEIA LPAREN ID . RPAREN DOT
 
-    RPAREN          shift and go to state 40
-    PLUS            shift and go to state 26
-    MINUS           shift and go to state 27
-    TIMES           shift and go to state 28
-    DIVIDE          shift and go to state 29
+    RPAREN          shift and go to state 50
 
 
 state 31
 
-    (5) command -> ESCREVA LPAREN expression RPAREN . DOT
+    (10) command -> IF LPAREN boolexpr . RPAREN command
+    (11) command -> IF LPAREN boolexpr . RPAREN command ELSE command
 
-    DOT             shift and go to state 41
+    RPAREN          shift and go to state 51
 
 
 state 32
 
-    (6) command -> ESCREVA LPAREN ID RPAREN . DOT
+    (28) boolexpr -> expression . LT expression
+    (29) boolexpr -> expression . GT expression
+    (30) boolexpr -> expression . LE expression
+    (31) boolexpr -> expression . GE expression
+    (32) boolexpr -> expression . EQ expression
+    (33) boolexpr -> expression . NE expression
+    (20) expression -> expression . PLUS expression
+    (21) expression -> expression . MINUS expression
+    (22) expression -> expression . TIMES expression
+    (23) expression -> expression . DIVIDE expression
 
-    DOT             shift and go to state 42
+    LT              shift and go to state 52
+    GT              shift and go to state 53
+    LE              shift and go to state 54
+    GE              shift and go to state 55
+    EQ              shift and go to state 56
+    NE              shift and go to state 57
+    PLUS            shift and go to state 42
+    MINUS           shift and go to state 43
+    TIMES           shift and go to state 44
+    DIVIDE          shift and go to state 45
 
 
 state 33
 
-    (7) command -> ESCREVA LPAREN STRING RPAREN . DOT
+    (34) boolexpr -> TRUE .
 
-    DOT             shift and go to state 43
+    RPAREN          reduce using rule 34 (boolexpr -> TRUE .)
+    SEMI            reduce using rule 34 (boolexpr -> TRUE .)
 
 
 state 34
 
-    (8) command -> LEIA LPAREN ID RPAREN . DOT
+    (35) boolexpr -> FALSE .
 
-    DOT             shift and go to state 44
+    RPAREN          reduce using rule 35 (boolexpr -> FALSE .)
+    SEMI            reduce using rule 35 (boolexpr -> FALSE .)
 
 
 state 35
 
-    (12) id_list -> id_list COMMA ID .
+    (12) command -> WHILE LPAREN boolexpr . RPAREN command
 
-    DOT             reduce using rule 12 (id_list -> id_list COMMA ID .)
-    COMMA           reduce using rule 12 (id_list -> id_list COMMA ID .)
+    RPAREN          shift and go to state 58
 
 
 state 36
 
-    (13) expression -> expression PLUS expression .
-    (13) expression -> expression . PLUS expression
-    (14) expression -> expression . MINUS expression
-    (15) expression -> expression . TIMES expression
-    (16) expression -> expression . DIVIDE expression
+    (13) command -> DO command WHILE . LPAREN boolexpr RPAREN DOT
 
-    DOT             reduce using rule 13 (expression -> expression PLUS expression .)
-    PLUS            reduce using rule 13 (expression -> expression PLUS expression .)
-    MINUS           reduce using rule 13 (expression -> expression PLUS expression .)
-    RPAREN          reduce using rule 13 (expression -> expression PLUS expression .)
-    TIMES           shift and go to state 28
-    DIVIDE          shift and go to state 29
-
-  ! TIMES           [ reduce using rule 13 (expression -> expression PLUS expression .) ]
-  ! DIVIDE          [ reduce using rule 13 (expression -> expression PLUS expression .) ]
-  ! PLUS            [ shift and go to state 26 ]
-  ! MINUS           [ shift and go to state 27 ]
+    LPAREN          shift and go to state 59
 
 
 state 37
 
-    (14) expression -> expression MINUS expression .
-    (13) expression -> expression . PLUS expression
-    (14) expression -> expression . MINUS expression
-    (15) expression -> expression . TIMES expression
-    (16) expression -> expression . DIVIDE expression
+    (14) command -> FOR LPAREN for_init . SEMI boolexpr SEMI for_step RPAREN command
 
-    DOT             reduce using rule 14 (expression -> expression MINUS expression .)
-    PLUS            reduce using rule 14 (expression -> expression MINUS expression .)
-    MINUS           reduce using rule 14 (expression -> expression MINUS expression .)
-    RPAREN          reduce using rule 14 (expression -> expression MINUS expression .)
-    TIMES           shift and go to state 28
-    DIVIDE          shift and go to state 29
-
-  ! TIMES           [ reduce using rule 14 (expression -> expression MINUS expression .) ]
-  ! DIVIDE          [ reduce using rule 14 (expression -> expression MINUS expression .) ]
-  ! PLUS            [ shift and go to state 26 ]
-  ! MINUS           [ shift and go to state 27 ]
+    SEMI            shift and go to state 60
 
 
 state 38
 
-    (15) expression -> expression TIMES expression .
-    (13) expression -> expression . PLUS expression
-    (14) expression -> expression . MINUS expression
-    (15) expression -> expression . TIMES expression
-    (16) expression -> expression . DIVIDE expression
+    (15) for_init -> ID . ASSIGN expression
 
-    DOT             reduce using rule 15 (expression -> expression TIMES expression .)
-    PLUS            reduce using rule 15 (expression -> expression TIMES expression .)
-    MINUS           reduce using rule 15 (expression -> expression TIMES expression .)
-    TIMES           reduce using rule 15 (expression -> expression TIMES expression .)
-    DIVIDE          reduce using rule 15 (expression -> expression TIMES expression .)
-    RPAREN          reduce using rule 15 (expression -> expression TIMES expression .)
-
-  ! PLUS            [ shift and go to state 26 ]
-  ! MINUS           [ shift and go to state 27 ]
-  ! TIMES           [ shift and go to state 28 ]
-  ! DIVIDE          [ shift and go to state 29 ]
+    ASSIGN          shift and go to state 61
 
 
 state 39
 
-    (16) expression -> expression DIVIDE expression .
-    (13) expression -> expression . PLUS expression
-    (14) expression -> expression . MINUS expression
-    (15) expression -> expression . TIMES expression
-    (16) expression -> expression . DIVIDE expression
+    (16) for_init -> empty .
 
-    DOT             reduce using rule 16 (expression -> expression DIVIDE expression .)
-    PLUS            reduce using rule 16 (expression -> expression DIVIDE expression .)
-    MINUS           reduce using rule 16 (expression -> expression DIVIDE expression .)
-    TIMES           reduce using rule 16 (expression -> expression DIVIDE expression .)
-    DIVIDE          reduce using rule 16 (expression -> expression DIVIDE expression .)
-    RPAREN          reduce using rule 16 (expression -> expression DIVIDE expression .)
-
-  ! PLUS            [ shift and go to state 26 ]
-  ! MINUS           [ shift and go to state 27 ]
-  ! TIMES           [ shift and go to state 28 ]
-  ! DIVIDE          [ shift and go to state 29 ]
+    SEMI            reduce using rule 16 (for_init -> empty .)
 
 
 state 40
 
-    (19) expression -> LPAREN expression RPAREN .
+    (4) id_list -> id_list COMMA ID .
 
-    DOT             reduce using rule 19 (expression -> LPAREN expression RPAREN .)
-    PLUS            reduce using rule 19 (expression -> LPAREN expression RPAREN .)
-    MINUS           reduce using rule 19 (expression -> LPAREN expression RPAREN .)
-    TIMES           reduce using rule 19 (expression -> LPAREN expression RPAREN .)
-    DIVIDE          reduce using rule 19 (expression -> LPAREN expression RPAREN .)
-    RPAREN          reduce using rule 19 (expression -> LPAREN expression RPAREN .)
+    DOT             reduce using rule 4 (id_list -> id_list COMMA ID .)
+    COMMA           reduce using rule 4 (id_list -> id_list COMMA ID .)
 
 
 state 41
 
-    (5) command -> ESCREVA LPAREN expression RPAREN DOT .
+    (5) command -> ID ASSIGN expression DOT .
 
-    ID              reduce using rule 5 (command -> ESCREVA LPAREN expression RPAREN DOT .)
-    ESCREVA         reduce using rule 5 (command -> ESCREVA LPAREN expression RPAREN DOT .)
-    LEIA            reduce using rule 5 (command -> ESCREVA LPAREN expression RPAREN DOT .)
-    DECLARE         reduce using rule 5 (command -> ESCREVA LPAREN expression RPAREN DOT .)
-    $end            reduce using rule 5 (command -> ESCREVA LPAREN expression RPAREN DOT .)
+    $end            reduce using rule 5 (command -> ID ASSIGN expression DOT .)
+    WHILE           reduce using rule 5 (command -> ID ASSIGN expression DOT .)
+    ELSE            reduce using rule 5 (command -> ID ASSIGN expression DOT .)
 
 
 state 42
 
-    (6) command -> ESCREVA LPAREN ID RPAREN DOT .
+    (20) expression -> expression PLUS . expression
+    (20) expression -> . expression PLUS expression
+    (21) expression -> . expression MINUS expression
+    (22) expression -> . expression TIMES expression
+    (23) expression -> . expression DIVIDE expression
+    (24) expression -> . NUM
+    (25) expression -> . STRING
+    (26) expression -> . ID
+    (27) expression -> . LPAREN expression RPAREN
 
-    ID              reduce using rule 6 (command -> ESCREVA LPAREN ID RPAREN DOT .)
-    ESCREVA         reduce using rule 6 (command -> ESCREVA LPAREN ID RPAREN DOT .)
-    LEIA            reduce using rule 6 (command -> ESCREVA LPAREN ID RPAREN DOT .)
-    DECLARE         reduce using rule 6 (command -> ESCREVA LPAREN ID RPAREN DOT .)
-    $end            reduce using rule 6 (command -> ESCREVA LPAREN ID RPAREN DOT .)
+    NUM             shift and go to state 24
+    STRING          shift and go to state 25
+    ID              shift and go to state 22
+    LPAREN          shift and go to state 26
 
+    expression                     shift and go to state 62
 
 state 43
 
-    (7) command -> ESCREVA LPAREN STRING RPAREN DOT .
+    (21) expression -> expression MINUS . expression
+    (20) expression -> . expression PLUS expression
+    (21) expression -> . expression MINUS expression
+    (22) expression -> . expression TIMES expression
+    (23) expression -> . expression DIVIDE expression
+    (24) expression -> . NUM
+    (25) expression -> . STRING
+    (26) expression -> . ID
+    (27) expression -> . LPAREN expression RPAREN
 
-    ID              reduce using rule 7 (command -> ESCREVA LPAREN STRING RPAREN DOT .)
-    ESCREVA         reduce using rule 7 (command -> ESCREVA LPAREN STRING RPAREN DOT .)
-    LEIA            reduce using rule 7 (command -> ESCREVA LPAREN STRING RPAREN DOT .)
-    DECLARE         reduce using rule 7 (command -> ESCREVA LPAREN STRING RPAREN DOT .)
-    $end            reduce using rule 7 (command -> ESCREVA LPAREN STRING RPAREN DOT .)
+    NUM             shift and go to state 24
+    STRING          shift and go to state 25
+    ID              shift and go to state 22
+    LPAREN          shift and go to state 26
 
+    expression                     shift and go to state 63
 
 state 44
 
-    (8) command -> LEIA LPAREN ID RPAREN DOT .
+    (22) expression -> expression TIMES . expression
+    (20) expression -> . expression PLUS expression
+    (21) expression -> . expression MINUS expression
+    (22) expression -> . expression TIMES expression
+    (23) expression -> . expression DIVIDE expression
+    (24) expression -> . NUM
+    (25) expression -> . STRING
+    (26) expression -> . ID
+    (27) expression -> . LPAREN expression RPAREN
 
-    ID              reduce using rule 8 (command -> LEIA LPAREN ID RPAREN DOT .)
-    ESCREVA         reduce using rule 8 (command -> LEIA LPAREN ID RPAREN DOT .)
-    LEIA            reduce using rule 8 (command -> LEIA LPAREN ID RPAREN DOT .)
-    DECLARE         reduce using rule 8 (command -> LEIA LPAREN ID RPAREN DOT .)
-    $end            reduce using rule 8 (command -> LEIA LPAREN ID RPAREN DOT .)
+    NUM             shift and go to state 24
+    STRING          shift and go to state 25
+    ID              shift and go to state 22
+    LPAREN          shift and go to state 26
+
+    expression                     shift and go to state 64
+
+state 45
+
+    (23) expression -> expression DIVIDE . expression
+    (20) expression -> . expression PLUS expression
+    (21) expression -> . expression MINUS expression
+    (22) expression -> . expression TIMES expression
+    (23) expression -> . expression DIVIDE expression
+    (24) expression -> . NUM
+    (25) expression -> . STRING
+    (26) expression -> . ID
+    (27) expression -> . LPAREN expression RPAREN
+
+    NUM             shift and go to state 24
+    STRING          shift and go to state 25
+    ID              shift and go to state 22
+    LPAREN          shift and go to state 26
+
+    expression                     shift and go to state 65
+
+state 46
+
+    (27) expression -> LPAREN expression . RPAREN
+    (20) expression -> expression . PLUS expression
+    (21) expression -> expression . MINUS expression
+    (22) expression -> expression . TIMES expression
+    (23) expression -> expression . DIVIDE expression
+
+    RPAREN          shift and go to state 66
+    PLUS            shift and go to state 42
+    MINUS           shift and go to state 43
+    TIMES           shift and go to state 44
+    DIVIDE          shift and go to state 45
+
+
+state 47
+
+    (6) command -> ESCREVA LPAREN expression RPAREN . DOT
+
+    DOT             shift and go to state 67
+
+
+state 48
+
+    (7) command -> ESCREVA LPAREN ID RPAREN . DOT
+
+    DOT             shift and go to state 68
+
+
+state 49
+
+    (8) command -> ESCREVA LPAREN STRING RPAREN . DOT
+
+    DOT             shift and go to state 69
+
+
+state 50
+
+    (9) command -> LEIA LPAREN ID RPAREN . DOT
+
+    DOT             shift and go to state 70
+
+
+state 51
+
+    (10) command -> IF LPAREN boolexpr RPAREN . command
+    (11) command -> IF LPAREN boolexpr RPAREN . command ELSE command
+    (1) command -> . DECLARE ID DOT
+    (2) command -> . DECLARE id_list DOT
+    (5) command -> . ID ASSIGN expression DOT
+    (6) command -> . ESCREVA LPAREN expression RPAREN DOT
+    (7) command -> . ESCREVA LPAREN ID RPAREN DOT
+    (8) command -> . ESCREVA LPAREN STRING RPAREN DOT
+    (9) command -> . LEIA LPAREN ID RPAREN DOT
+    (10) command -> . IF LPAREN boolexpr RPAREN command
+    (11) command -> . IF LPAREN boolexpr RPAREN command ELSE command
+    (12) command -> . WHILE LPAREN boolexpr RPAREN command
+    (13) command -> . DO command WHILE LPAREN boolexpr RPAREN DOT
+    (14) command -> . FOR LPAREN for_init SEMI boolexpr SEMI for_step RPAREN command
+
+    DECLARE         shift and go to state 2
+    ID              shift and go to state 3
+    ESCREVA         shift and go to state 4
+    LEIA            shift and go to state 5
+    IF              shift and go to state 6
+    WHILE           shift and go to state 7
+    DO              shift and go to state 8
+    FOR             shift and go to state 9
+
+    command                        shift and go to state 71
+
+state 52
+
+    (28) boolexpr -> expression LT . expression
+    (20) expression -> . expression PLUS expression
+    (21) expression -> . expression MINUS expression
+    (22) expression -> . expression TIMES expression
+    (23) expression -> . expression DIVIDE expression
+    (24) expression -> . NUM
+    (25) expression -> . STRING
+    (26) expression -> . ID
+    (27) expression -> . LPAREN expression RPAREN
+
+    NUM             shift and go to state 24
+    STRING          shift and go to state 25
+    ID              shift and go to state 22
+    LPAREN          shift and go to state 26
+
+    expression                     shift and go to state 72
+
+state 53
+
+    (29) boolexpr -> expression GT . expression
+    (20) expression -> . expression PLUS expression
+    (21) expression -> . expression MINUS expression
+    (22) expression -> . expression TIMES expression
+    (23) expression -> . expression DIVIDE expression
+    (24) expression -> . NUM
+    (25) expression -> . STRING
+    (26) expression -> . ID
+    (27) expression -> . LPAREN expression RPAREN
+
+    NUM             shift and go to state 24
+    STRING          shift and go to state 25
+    ID              shift and go to state 22
+    LPAREN          shift and go to state 26
+
+    expression                     shift and go to state 73
+
+state 54
+
+    (30) boolexpr -> expression LE . expression
+    (20) expression -> . expression PLUS expression
+    (21) expression -> . expression MINUS expression
+    (22) expression -> . expression TIMES expression
+    (23) expression -> . expression DIVIDE expression
+    (24) expression -> . NUM
+    (25) expression -> . STRING
+    (26) expression -> . ID
+    (27) expression -> . LPAREN expression RPAREN
+
+    NUM             shift and go to state 24
+    STRING          shift and go to state 25
+    ID              shift and go to state 22
+    LPAREN          shift and go to state 26
+
+    expression                     shift and go to state 74
+
+state 55
+
+    (31) boolexpr -> expression GE . expression
+    (20) expression -> . expression PLUS expression
+    (21) expression -> . expression MINUS expression
+    (22) expression -> . expression TIMES expression
+    (23) expression -> . expression DIVIDE expression
+    (24) expression -> . NUM
+    (25) expression -> . STRING
+    (26) expression -> . ID
+    (27) expression -> . LPAREN expression RPAREN
+
+    NUM             shift and go to state 24
+    STRING          shift and go to state 25
+    ID              shift and go to state 22
+    LPAREN          shift and go to state 26
+
+    expression                     shift and go to state 75
+
+state 56
+
+    (32) boolexpr -> expression EQ . expression
+    (20) expression -> . expression PLUS expression
+    (21) expression -> . expression MINUS expression
+    (22) expression -> . expression TIMES expression
+    (23) expression -> . expression DIVIDE expression
+    (24) expression -> . NUM
+    (25) expression -> . STRING
+    (26) expression -> . ID
+    (27) expression -> . LPAREN expression RPAREN
+
+    NUM             shift and go to state 24
+    STRING          shift and go to state 25
+    ID              shift and go to state 22
+    LPAREN          shift and go to state 26
+
+    expression                     shift and go to state 76
+
+state 57
+
+    (33) boolexpr -> expression NE . expression
+    (20) expression -> . expression PLUS expression
+    (21) expression -> . expression MINUS expression
+    (22) expression -> . expression TIMES expression
+    (23) expression -> . expression DIVIDE expression
+    (24) expression -> . NUM
+    (25) expression -> . STRING
+    (26) expression -> . ID
+    (27) expression -> . LPAREN expression RPAREN
+
+    NUM             shift and go to state 24
+    STRING          shift and go to state 25
+    ID              shift and go to state 22
+    LPAREN          shift and go to state 26
+
+    expression                     shift and go to state 77
+
+state 58
+
+    (12) command -> WHILE LPAREN boolexpr RPAREN . command
+    (1) command -> . DECLARE ID DOT
+    (2) command -> . DECLARE id_list DOT
+    (5) command -> . ID ASSIGN expression DOT
+    (6) command -> . ESCREVA LPAREN expression RPAREN DOT
+    (7) command -> . ESCREVA LPAREN ID RPAREN DOT
+    (8) command -> . ESCREVA LPAREN STRING RPAREN DOT
+    (9) command -> . LEIA LPAREN ID RPAREN DOT
+    (10) command -> . IF LPAREN boolexpr RPAREN command
+    (11) command -> . IF LPAREN boolexpr RPAREN command ELSE command
+    (12) command -> . WHILE LPAREN boolexpr RPAREN command
+    (13) command -> . DO command WHILE LPAREN boolexpr RPAREN DOT
+    (14) command -> . FOR LPAREN for_init SEMI boolexpr SEMI for_step RPAREN command
+
+    DECLARE         shift and go to state 2
+    ID              shift and go to state 3
+    ESCREVA         shift and go to state 4
+    LEIA            shift and go to state 5
+    IF              shift and go to state 6
+    WHILE           shift and go to state 7
+    DO              shift and go to state 8
+    FOR             shift and go to state 9
+
+    command                        shift and go to state 78
+
+state 59
+
+    (13) command -> DO command WHILE LPAREN . boolexpr RPAREN DOT
+    (28) boolexpr -> . expression LT expression
+    (29) boolexpr -> . expression GT expression
+    (30) boolexpr -> . expression LE expression
+    (31) boolexpr -> . expression GE expression
+    (32) boolexpr -> . expression EQ expression
+    (33) boolexpr -> . expression NE expression
+    (34) boolexpr -> . TRUE
+    (35) boolexpr -> . FALSE
+    (20) expression -> . expression PLUS expression
+    (21) expression -> . expression MINUS expression
+    (22) expression -> . expression TIMES expression
+    (23) expression -> . expression DIVIDE expression
+    (24) expression -> . NUM
+    (25) expression -> . STRING
+    (26) expression -> . ID
+    (27) expression -> . LPAREN expression RPAREN
+
+    TRUE            shift and go to state 33
+    FALSE           shift and go to state 34
+    NUM             shift and go to state 24
+    STRING          shift and go to state 25
+    ID              shift and go to state 22
+    LPAREN          shift and go to state 26
+
+    boolexpr                       shift and go to state 79
+    expression                     shift and go to state 32
+
+state 60
+
+    (14) command -> FOR LPAREN for_init SEMI . boolexpr SEMI for_step RPAREN command
+    (28) boolexpr -> . expression LT expression
+    (29) boolexpr -> . expression GT expression
+    (30) boolexpr -> . expression LE expression
+    (31) boolexpr -> . expression GE expression
+    (32) boolexpr -> . expression EQ expression
+    (33) boolexpr -> . expression NE expression
+    (34) boolexpr -> . TRUE
+    (35) boolexpr -> . FALSE
+    (20) expression -> . expression PLUS expression
+    (21) expression -> . expression MINUS expression
+    (22) expression -> . expression TIMES expression
+    (23) expression -> . expression DIVIDE expression
+    (24) expression -> . NUM
+    (25) expression -> . STRING
+    (26) expression -> . ID
+    (27) expression -> . LPAREN expression RPAREN
+
+    TRUE            shift and go to state 33
+    FALSE           shift and go to state 34
+    NUM             shift and go to state 24
+    STRING          shift and go to state 25
+    ID              shift and go to state 22
+    LPAREN          shift and go to state 26
+
+    boolexpr                       shift and go to state 80
+    expression                     shift and go to state 32
+
+state 61
+
+    (15) for_init -> ID ASSIGN . expression
+    (20) expression -> . expression PLUS expression
+    (21) expression -> . expression MINUS expression
+    (22) expression -> . expression TIMES expression
+    (23) expression -> . expression DIVIDE expression
+    (24) expression -> . NUM
+    (25) expression -> . STRING
+    (26) expression -> . ID
+    (27) expression -> . LPAREN expression RPAREN
+
+    NUM             shift and go to state 24
+    STRING          shift and go to state 25
+    ID              shift and go to state 22
+    LPAREN          shift and go to state 26
+
+    expression                     shift and go to state 81
+
+state 62
+
+    (20) expression -> expression PLUS expression .
+    (20) expression -> expression . PLUS expression
+    (21) expression -> expression . MINUS expression
+    (22) expression -> expression . TIMES expression
+    (23) expression -> expression . DIVIDE expression
+
+    DOT             reduce using rule 20 (expression -> expression PLUS expression .)
+    PLUS            reduce using rule 20 (expression -> expression PLUS expression .)
+    MINUS           reduce using rule 20 (expression -> expression PLUS expression .)
+    RPAREN          reduce using rule 20 (expression -> expression PLUS expression .)
+    LT              reduce using rule 20 (expression -> expression PLUS expression .)
+    GT              reduce using rule 20 (expression -> expression PLUS expression .)
+    LE              reduce using rule 20 (expression -> expression PLUS expression .)
+    GE              reduce using rule 20 (expression -> expression PLUS expression .)
+    EQ              reduce using rule 20 (expression -> expression PLUS expression .)
+    NE              reduce using rule 20 (expression -> expression PLUS expression .)
+    SEMI            reduce using rule 20 (expression -> expression PLUS expression .)
+    TIMES           shift and go to state 44
+    DIVIDE          shift and go to state 45
+
+  ! TIMES           [ reduce using rule 20 (expression -> expression PLUS expression .) ]
+  ! DIVIDE          [ reduce using rule 20 (expression -> expression PLUS expression .) ]
+  ! PLUS            [ shift and go to state 42 ]
+  ! MINUS           [ shift and go to state 43 ]
+
+
+state 63
+
+    (21) expression -> expression MINUS expression .
+    (20) expression -> expression . PLUS expression
+    (21) expression -> expression . MINUS expression
+    (22) expression -> expression . TIMES expression
+    (23) expression -> expression . DIVIDE expression
+
+    DOT             reduce using rule 21 (expression -> expression MINUS expression .)
+    PLUS            reduce using rule 21 (expression -> expression MINUS expression .)
+    MINUS           reduce using rule 21 (expression -> expression MINUS expression .)
+    RPAREN          reduce using rule 21 (expression -> expression MINUS expression .)
+    LT              reduce using rule 21 (expression -> expression MINUS expression .)
+    GT              reduce using rule 21 (expression -> expression MINUS expression .)
+    LE              reduce using rule 21 (expression -> expression MINUS expression .)
+    GE              reduce using rule 21 (expression -> expression MINUS expression .)
+    EQ              reduce using rule 21 (expression -> expression MINUS expression .)
+    NE              reduce using rule 21 (expression -> expression MINUS expression .)
+    SEMI            reduce using rule 21 (expression -> expression MINUS expression .)
+    TIMES           shift and go to state 44
+    DIVIDE          shift and go to state 45
+
+  ! TIMES           [ reduce using rule 21 (expression -> expression MINUS expression .) ]
+  ! DIVIDE          [ reduce using rule 21 (expression -> expression MINUS expression .) ]
+  ! PLUS            [ shift and go to state 42 ]
+  ! MINUS           [ shift and go to state 43 ]
+
+
+state 64
+
+    (22) expression -> expression TIMES expression .
+    (20) expression -> expression . PLUS expression
+    (21) expression -> expression . MINUS expression
+    (22) expression -> expression . TIMES expression
+    (23) expression -> expression . DIVIDE expression
+
+    DOT             reduce using rule 22 (expression -> expression TIMES expression .)
+    PLUS            reduce using rule 22 (expression -> expression TIMES expression .)
+    MINUS           reduce using rule 22 (expression -> expression TIMES expression .)
+    TIMES           reduce using rule 22 (expression -> expression TIMES expression .)
+    DIVIDE          reduce using rule 22 (expression -> expression TIMES expression .)
+    RPAREN          reduce using rule 22 (expression -> expression TIMES expression .)
+    LT              reduce using rule 22 (expression -> expression TIMES expression .)
+    GT              reduce using rule 22 (expression -> expression TIMES expression .)
+    LE              reduce using rule 22 (expression -> expression TIMES expression .)
+    GE              reduce using rule 22 (expression -> expression TIMES expression .)
+    EQ              reduce using rule 22 (expression -> expression TIMES expression .)
+    NE              reduce using rule 22 (expression -> expression TIMES expression .)
+    SEMI            reduce using rule 22 (expression -> expression TIMES expression .)
+
+  ! PLUS            [ shift and go to state 42 ]
+  ! MINUS           [ shift and go to state 43 ]
+  ! TIMES           [ shift and go to state 44 ]
+  ! DIVIDE          [ shift and go to state 45 ]
+
+
+state 65
+
+    (23) expression -> expression DIVIDE expression .
+    (20) expression -> expression . PLUS expression
+    (21) expression -> expression . MINUS expression
+    (22) expression -> expression . TIMES expression
+    (23) expression -> expression . DIVIDE expression
+
+    DOT             reduce using rule 23 (expression -> expression DIVIDE expression .)
+    PLUS            reduce using rule 23 (expression -> expression DIVIDE expression .)
+    MINUS           reduce using rule 23 (expression -> expression DIVIDE expression .)
+    TIMES           reduce using rule 23 (expression -> expression DIVIDE expression .)
+    DIVIDE          reduce using rule 23 (expression -> expression DIVIDE expression .)
+    RPAREN          reduce using rule 23 (expression -> expression DIVIDE expression .)
+    LT              reduce using rule 23 (expression -> expression DIVIDE expression .)
+    GT              reduce using rule 23 (expression -> expression DIVIDE expression .)
+    LE              reduce using rule 23 (expression -> expression DIVIDE expression .)
+    GE              reduce using rule 23 (expression -> expression DIVIDE expression .)
+    EQ              reduce using rule 23 (expression -> expression DIVIDE expression .)
+    NE              reduce using rule 23 (expression -> expression DIVIDE expression .)
+    SEMI            reduce using rule 23 (expression -> expression DIVIDE expression .)
+
+  ! PLUS            [ shift and go to state 42 ]
+  ! MINUS           [ shift and go to state 43 ]
+  ! TIMES           [ shift and go to state 44 ]
+  ! DIVIDE          [ shift and go to state 45 ]
+
+
+state 66
+
+    (27) expression -> LPAREN expression RPAREN .
+
+    DOT             reduce using rule 27 (expression -> LPAREN expression RPAREN .)
+    PLUS            reduce using rule 27 (expression -> LPAREN expression RPAREN .)
+    MINUS           reduce using rule 27 (expression -> LPAREN expression RPAREN .)
+    TIMES           reduce using rule 27 (expression -> LPAREN expression RPAREN .)
+    DIVIDE          reduce using rule 27 (expression -> LPAREN expression RPAREN .)
+    RPAREN          reduce using rule 27 (expression -> LPAREN expression RPAREN .)
+    LT              reduce using rule 27 (expression -> LPAREN expression RPAREN .)
+    GT              reduce using rule 27 (expression -> LPAREN expression RPAREN .)
+    LE              reduce using rule 27 (expression -> LPAREN expression RPAREN .)
+    GE              reduce using rule 27 (expression -> LPAREN expression RPAREN .)
+    EQ              reduce using rule 27 (expression -> LPAREN expression RPAREN .)
+    NE              reduce using rule 27 (expression -> LPAREN expression RPAREN .)
+    SEMI            reduce using rule 27 (expression -> LPAREN expression RPAREN .)
+
+
+state 67
+
+    (6) command -> ESCREVA LPAREN expression RPAREN DOT .
+
+    $end            reduce using rule 6 (command -> ESCREVA LPAREN expression RPAREN DOT .)
+    WHILE           reduce using rule 6 (command -> ESCREVA LPAREN expression RPAREN DOT .)
+    ELSE            reduce using rule 6 (command -> ESCREVA LPAREN expression RPAREN DOT .)
+
+
+state 68
+
+    (7) command -> ESCREVA LPAREN ID RPAREN DOT .
+
+    $end            reduce using rule 7 (command -> ESCREVA LPAREN ID RPAREN DOT .)
+    WHILE           reduce using rule 7 (command -> ESCREVA LPAREN ID RPAREN DOT .)
+    ELSE            reduce using rule 7 (command -> ESCREVA LPAREN ID RPAREN DOT .)
+
+
+state 69
+
+    (8) command -> ESCREVA LPAREN STRING RPAREN DOT .
+
+    $end            reduce using rule 8 (command -> ESCREVA LPAREN STRING RPAREN DOT .)
+    WHILE           reduce using rule 8 (command -> ESCREVA LPAREN STRING RPAREN DOT .)
+    ELSE            reduce using rule 8 (command -> ESCREVA LPAREN STRING RPAREN DOT .)
+
+
+state 70
+
+    (9) command -> LEIA LPAREN ID RPAREN DOT .
+
+    $end            reduce using rule 9 (command -> LEIA LPAREN ID RPAREN DOT .)
+    WHILE           reduce using rule 9 (command -> LEIA LPAREN ID RPAREN DOT .)
+    ELSE            reduce using rule 9 (command -> LEIA LPAREN ID RPAREN DOT .)
+
+
+state 71
+
+    (10) command -> IF LPAREN boolexpr RPAREN command .
+    (11) command -> IF LPAREN boolexpr RPAREN command . ELSE command
+
+  ! shift/reduce conflict for ELSE resolved as shift
+    $end            reduce using rule 10 (command -> IF LPAREN boolexpr RPAREN command .)
+    WHILE           reduce using rule 10 (command -> IF LPAREN boolexpr RPAREN command .)
+    ELSE            shift and go to state 82
+
+  ! ELSE            [ reduce using rule 10 (command -> IF LPAREN boolexpr RPAREN command .) ]
+
+
+state 72
+
+    (28) boolexpr -> expression LT expression .
+    (20) expression -> expression . PLUS expression
+    (21) expression -> expression . MINUS expression
+    (22) expression -> expression . TIMES expression
+    (23) expression -> expression . DIVIDE expression
+
+    RPAREN          reduce using rule 28 (boolexpr -> expression LT expression .)
+    SEMI            reduce using rule 28 (boolexpr -> expression LT expression .)
+    PLUS            shift and go to state 42
+    MINUS           shift and go to state 43
+    TIMES           shift and go to state 44
+    DIVIDE          shift and go to state 45
+
+
+state 73
+
+    (29) boolexpr -> expression GT expression .
+    (20) expression -> expression . PLUS expression
+    (21) expression -> expression . MINUS expression
+    (22) expression -> expression . TIMES expression
+    (23) expression -> expression . DIVIDE expression
+
+    RPAREN          reduce using rule 29 (boolexpr -> expression GT expression .)
+    SEMI            reduce using rule 29 (boolexpr -> expression GT expression .)
+    PLUS            shift and go to state 42
+    MINUS           shift and go to state 43
+    TIMES           shift and go to state 44
+    DIVIDE          shift and go to state 45
+
+
+state 74
+
+    (30) boolexpr -> expression LE expression .
+    (20) expression -> expression . PLUS expression
+    (21) expression -> expression . MINUS expression
+    (22) expression -> expression . TIMES expression
+    (23) expression -> expression . DIVIDE expression
+
+    RPAREN          reduce using rule 30 (boolexpr -> expression LE expression .)
+    SEMI            reduce using rule 30 (boolexpr -> expression LE expression .)
+    PLUS            shift and go to state 42
+    MINUS           shift and go to state 43
+    TIMES           shift and go to state 44
+    DIVIDE          shift and go to state 45
+
+
+state 75
+
+    (31) boolexpr -> expression GE expression .
+    (20) expression -> expression . PLUS expression
+    (21) expression -> expression . MINUS expression
+    (22) expression -> expression . TIMES expression
+    (23) expression -> expression . DIVIDE expression
+
+    RPAREN          reduce using rule 31 (boolexpr -> expression GE expression .)
+    SEMI            reduce using rule 31 (boolexpr -> expression GE expression .)
+    PLUS            shift and go to state 42
+    MINUS           shift and go to state 43
+    TIMES           shift and go to state 44
+    DIVIDE          shift and go to state 45
+
+
+state 76
+
+    (32) boolexpr -> expression EQ expression .
+    (20) expression -> expression . PLUS expression
+    (21) expression -> expression . MINUS expression
+    (22) expression -> expression . TIMES expression
+    (23) expression -> expression . DIVIDE expression
+
+    RPAREN          reduce using rule 32 (boolexpr -> expression EQ expression .)
+    SEMI            reduce using rule 32 (boolexpr -> expression EQ expression .)
+    PLUS            shift and go to state 42
+    MINUS           shift and go to state 43
+    TIMES           shift and go to state 44
+    DIVIDE          shift and go to state 45
+
+
+state 77
+
+    (33) boolexpr -> expression NE expression .
+    (20) expression -> expression . PLUS expression
+    (21) expression -> expression . MINUS expression
+    (22) expression -> expression . TIMES expression
+    (23) expression -> expression . DIVIDE expression
+
+    RPAREN          reduce using rule 33 (boolexpr -> expression NE expression .)
+    SEMI            reduce using rule 33 (boolexpr -> expression NE expression .)
+    PLUS            shift and go to state 42
+    MINUS           shift and go to state 43
+    TIMES           shift and go to state 44
+    DIVIDE          shift and go to state 45
+
+
+state 78
+
+    (12) command -> WHILE LPAREN boolexpr RPAREN command .
+
+    $end            reduce using rule 12 (command -> WHILE LPAREN boolexpr RPAREN command .)
+    WHILE           reduce using rule 12 (command -> WHILE LPAREN boolexpr RPAREN command .)
+    ELSE            reduce using rule 12 (command -> WHILE LPAREN boolexpr RPAREN command .)
+
+
+state 79
+
+    (13) command -> DO command WHILE LPAREN boolexpr . RPAREN DOT
+
+    RPAREN          shift and go to state 83
+
+
+state 80
+
+    (14) command -> FOR LPAREN for_init SEMI boolexpr . SEMI for_step RPAREN command
+
+    SEMI            shift and go to state 84
+
+
+state 81
+
+    (15) for_init -> ID ASSIGN expression .
+    (20) expression -> expression . PLUS expression
+    (21) expression -> expression . MINUS expression
+    (22) expression -> expression . TIMES expression
+    (23) expression -> expression . DIVIDE expression
+
+    SEMI            reduce using rule 15 (for_init -> ID ASSIGN expression .)
+    PLUS            shift and go to state 42
+    MINUS           shift and go to state 43
+    TIMES           shift and go to state 44
+    DIVIDE          shift and go to state 45
+
+
+state 82
+
+    (11) command -> IF LPAREN boolexpr RPAREN command ELSE . command
+    (1) command -> . DECLARE ID DOT
+    (2) command -> . DECLARE id_list DOT
+    (5) command -> . ID ASSIGN expression DOT
+    (6) command -> . ESCREVA LPAREN expression RPAREN DOT
+    (7) command -> . ESCREVA LPAREN ID RPAREN DOT
+    (8) command -> . ESCREVA LPAREN STRING RPAREN DOT
+    (9) command -> . LEIA LPAREN ID RPAREN DOT
+    (10) command -> . IF LPAREN boolexpr RPAREN command
+    (11) command -> . IF LPAREN boolexpr RPAREN command ELSE command
+    (12) command -> . WHILE LPAREN boolexpr RPAREN command
+    (13) command -> . DO command WHILE LPAREN boolexpr RPAREN DOT
+    (14) command -> . FOR LPAREN for_init SEMI boolexpr SEMI for_step RPAREN command
+
+    DECLARE         shift and go to state 2
+    ID              shift and go to state 3
+    ESCREVA         shift and go to state 4
+    LEIA            shift and go to state 5
+    IF              shift and go to state 6
+    WHILE           shift and go to state 7
+    DO              shift and go to state 8
+    FOR             shift and go to state 9
+
+    command                        shift and go to state 85
+
+state 83
+
+    (13) command -> DO command WHILE LPAREN boolexpr RPAREN . DOT
+
+    DOT             shift and go to state 86
+
+
+state 84
+
+    (14) command -> FOR LPAREN for_init SEMI boolexpr SEMI . for_step RPAREN command
+    (17) for_step -> . ID ASSIGN expression
+    (18) for_step -> . empty
+    (19) empty -> .
+
+    ID              shift and go to state 88
+    RPAREN          reduce using rule 19 (empty -> .)
+
+    for_step                       shift and go to state 87
+    empty                          shift and go to state 89
+
+state 85
+
+    (11) command -> IF LPAREN boolexpr RPAREN command ELSE command .
+
+    $end            reduce using rule 11 (command -> IF LPAREN boolexpr RPAREN command ELSE command .)
+    WHILE           reduce using rule 11 (command -> IF LPAREN boolexpr RPAREN command ELSE command .)
+    ELSE            reduce using rule 11 (command -> IF LPAREN boolexpr RPAREN command ELSE command .)
+
+
+state 86
+
+    (13) command -> DO command WHILE LPAREN boolexpr RPAREN DOT .
+
+    $end            reduce using rule 13 (command -> DO command WHILE LPAREN boolexpr RPAREN DOT .)
+    WHILE           reduce using rule 13 (command -> DO command WHILE LPAREN boolexpr RPAREN DOT .)
+    ELSE            reduce using rule 13 (command -> DO command WHILE LPAREN boolexpr RPAREN DOT .)
+
+
+state 87
+
+    (14) command -> FOR LPAREN for_init SEMI boolexpr SEMI for_step . RPAREN command
+
+    RPAREN          shift and go to state 90
+
+
+state 88
+
+    (17) for_step -> ID . ASSIGN expression
+
+    ASSIGN          shift and go to state 91
+
+
+state 89
+
+    (18) for_step -> empty .
+
+    RPAREN          reduce using rule 18 (for_step -> empty .)
+
+
+state 90
+
+    (14) command -> FOR LPAREN for_init SEMI boolexpr SEMI for_step RPAREN . command
+    (1) command -> . DECLARE ID DOT
+    (2) command -> . DECLARE id_list DOT
+    (5) command -> . ID ASSIGN expression DOT
+    (6) command -> . ESCREVA LPAREN expression RPAREN DOT
+    (7) command -> . ESCREVA LPAREN ID RPAREN DOT
+    (8) command -> . ESCREVA LPAREN STRING RPAREN DOT
+    (9) command -> . LEIA LPAREN ID RPAREN DOT
+    (10) command -> . IF LPAREN boolexpr RPAREN command
+    (11) command -> . IF LPAREN boolexpr RPAREN command ELSE command
+    (12) command -> . WHILE LPAREN boolexpr RPAREN command
+    (13) command -> . DO command WHILE LPAREN boolexpr RPAREN DOT
+    (14) command -> . FOR LPAREN for_init SEMI boolexpr SEMI for_step RPAREN command
+
+    DECLARE         shift and go to state 2
+    ID              shift and go to state 3
+    ESCREVA         shift and go to state 4
+    LEIA            shift and go to state 5
+    IF              shift and go to state 6
+    WHILE           shift and go to state 7
+    DO              shift and go to state 8
+    FOR             shift and go to state 9
+
+    command                        shift and go to state 92
+
+state 91
+
+    (17) for_step -> ID ASSIGN . expression
+    (20) expression -> . expression PLUS expression
+    (21) expression -> . expression MINUS expression
+    (22) expression -> . expression TIMES expression
+    (23) expression -> . expression DIVIDE expression
+    (24) expression -> . NUM
+    (25) expression -> . STRING
+    (26) expression -> . ID
+    (27) expression -> . LPAREN expression RPAREN
+
+    NUM             shift and go to state 24
+    STRING          shift and go to state 25
+    ID              shift and go to state 22
+    LPAREN          shift and go to state 26
+
+    expression                     shift and go to state 93
+
+state 92
+
+    (14) command -> FOR LPAREN for_init SEMI boolexpr SEMI for_step RPAREN command .
+
+    $end            reduce using rule 14 (command -> FOR LPAREN for_init SEMI boolexpr SEMI for_step RPAREN command .)
+    WHILE           reduce using rule 14 (command -> FOR LPAREN for_init SEMI boolexpr SEMI for_step RPAREN command .)
+    ELSE            reduce using rule 14 (command -> FOR LPAREN for_init SEMI boolexpr SEMI for_step RPAREN command .)
+
+
+state 93
+
+    (17) for_step -> ID ASSIGN expression .
+    (20) expression -> expression . PLUS expression
+    (21) expression -> expression . MINUS expression
+    (22) expression -> expression . TIMES expression
+    (23) expression -> expression . DIVIDE expression
+
+    RPAREN          reduce using rule 17 (for_step -> ID ASSIGN expression .)
+    PLUS            shift and go to state 42
+    MINUS           shift and go to state 43
+    TIMES           shift and go to state 44
+    DIVIDE          shift and go to state 45
 
 WARNING: 
 WARNING: Conflicts:
 WARNING: 
-WARNING: shift/reduce conflict for DOT in state 12 resolved as shift
-WARNING: shift/reduce conflict for RPAREN in state 19 resolved as shift
+WARNING: shift/reduce conflict for DOT in state 10 resolved as shift
+WARNING: shift/reduce conflict for RPAREN in state 28 resolved as shift
+WARNING: shift/reduce conflict for RPAREN in state 29 resolved as shift
+WARNING: shift/reduce conflict for ELSE in state 71 resolved as shift
