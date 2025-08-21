@@ -1,3 +1,4 @@
+declared = set()
 import ply.yacc as yacc
 from lexer import tokens
 
@@ -54,6 +55,22 @@ def p_command_input(p):
     except ValueError:
         symbol_table[p[3]] = val
     p[0] = "input"
+
+def p_command_declare_single(p):
+    '''command : DECLARE ID DOT'''
+    declared.add(p[2])
+
+def p_command_declare_list(p):
+    '''command : DECLARE id_list DOT'''
+    pass  # já foi adicionada na id_list
+
+def p_id_list_first(p):
+    '''id_list : ID'''
+    declared.add(p[1])
+
+def p_id_list_more(p):
+    '''id_list : id_list COMMA ID'''
+    declared.add(p[3])
 
 def p_expression_binop(p):
     '''expression : expression PLUS expression

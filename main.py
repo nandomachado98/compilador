@@ -1,5 +1,5 @@
 from lexer import lexer
-from parser import parser
+from sintatico import parser
 
 print("=== Mini Compilador ===")
 print("Digite um programa. Use '.' para finalizar cada comando.")

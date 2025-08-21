@@ -8,12 +8,14 @@ tokens = (
     'ASSIGN',
     'STRING',
     'DOT',
+    'COMMA'
 )
 
 # Palavras reservadas
 reserved = {
     'leia': 'LEIA',
-    'escreva': 'ESCREVA'
+    'escreva': 'ESCREVA',
+    'declare': 'DECLARE',   # novo
 }
 
 tokens = tokens + tuple(reserved.values())
@@ -28,6 +30,7 @@ t_RPAREN  = r'\)'
 t_ASSIGN  = r':='
 t_STRING  = r'\".*?\"'
 t_DOT = r'\.'
+t_COMMA = r','
 
 # Números reais
 def t_NUM(t):

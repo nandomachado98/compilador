@@ -6,9 +6,9 @@ _tabversion = '3.10'
 
 _lr_method = 'LALR'
 
-_lr_signature = 'leftPLUSMINUSleftTIMESDIVIDEASSIGN DIVIDE DOT ESCREVA ID LEIA LPAREN MINUS NUM PLUS RPAREN STRING TIMESprogram : commandscommands : commands command\n                | commandcommand : ID ASSIGN expression DOTcommand : ESCREVA LPAREN expression RPAREN DOTcommand : ESCREVA LPAREN ID RPAREN DOTcommand : ESCREVA LPAREN STRING RPAREN DOTcommand : LEIA LPAREN ID RPAREN DOTexpression : expression PLUS expression\n                  | expression MINUS expression\n                  | expression TIMES expression\n                  | expression DIVIDE expressionexpression : NUMexpression : IDexpression : LPAREN expression RPAREN'
+_lr_signature = 'leftPLUSMINUSleftTIMESDIVIDEASSIGN COMMA DECLARE DIVIDE DOT ESCREVA ID LEIA LPAREN MINUS NUM PLUS RPAREN STRING TIMESprogram : commandscommands : commands command\n                | commandcommand : ID ASSIGN expression DOTcommand : ESCREVA LPAREN expression RPAREN DOTcommand : ESCREVA LPAREN ID RPAREN DOTcommand : ESCREVA LPAREN STRING RPAREN DOTcommand : LEIA LPAREN ID RPAREN DOTcommand : DECLARE ID DOTcommand : DECLARE id_list DOTid_list : IDid_list : id_list COMMA IDexpression : expression PLUS expression\n                  | expression MINUS expression\n                  | expression TIMES expression\n                  | expression DIVIDE expressionexpression : NUMexpression : IDexpression : LPAREN expression RPAREN'
     
-_lr_action_items = {'ID':([0,2,3,7,8,9,10,14,19,20,21,22,23,34,35,36,37,],[4,4,-3,-2,11,16,18,11,-4,11,11,11,11,-5,-6,-7,-8,]),'ESCREVA':([0,2,3,7,19,34,35,36,37,],[5,5,-3,-2,-4,-5,-6,-7,-8,]),'LEIA':([0,2,3,7,19,34,35,36,37,],[6,6,-3,-2,-4,-5,-6,-7,-8,]),'$end':([1,2,3,7,19,34,35,36,37,],[0,-1,-3,-2,-4,-5,-6,-7,-8,]),'ASSIGN':([4,],[8,]),'LPAREN':([5,6,8,9,14,20,21,22,23,],[9,10,14,14,14,14,14,14,14,]),'NUM':([8,9,14,20,21,22,23,],[13,13,13,13,13,13,13,]),'STRING':([9,],[17,]),'DOT':([11,12,13,25,26,27,28,29,30,31,32,33,],[-14,19,-13,34,35,36,37,-9,-10,-11,-12,-15,]),'PLUS':([11,12,13,15,16,24,29,30,31,32,33,],[-14,20,-13,20,-14,20,-9,-10,-11,-12,-15,]),'MINUS':([11,12,13,15,16,24,29,30,31,32,33,],[-14,21,-13,21,-14,21,-9,-10,-11,-12,-15,]),'TIMES':([11,12,13,15,16,24,29,30,31,32,33,],[-14,22,-13,22,-14,22,22,22,-11,-12,-15,]),'DIVIDE':([11,12,13,15,16,24,29,30,31,32,33,],[-14,23,-13,23,-14,23,23,23,-11,-12,-15,]),'RPAREN':([11,13,15,16,17,18,24,29,30,31,32,33,],[-14,-13,25,26,27,28,33,-9,-10,-11,-12,-15,]),}
+_lr_action_items = {'ID':([0,2,3,7,8,9,10,11,17,22,23,24,25,26,27,28,29,41,42,43,44,],[4,4,-3,12,-2,14,19,21,14,-9,-10,35,-4,14,14,14,14,-5,-6,-7,-8,]),'ESCREVA':([0,2,3,8,22,23,25,41,42,43,44,],[5,5,-3,-2,-9,-10,-4,-5,-6,-7,-8,]),'LEIA':([0,2,3,8,22,23,25,41,42,43,44,],[6,6,-3,-2,-9,-10,-4,-5,-6,-7,-8,]),'DECLARE':([0,2,3,8,22,23,25,41,42,43,44,],[7,7,-3,-2,-9,-10,-4,-5,-6,-7,-8,]),'$end':([1,2,3,8,22,23,25,41,42,43,44,],[0,-1,-3,-2,-9,-10,-4,-5,-6,-7,-8,]),'ASSIGN':([4,],[9,]),'LPAREN':([5,6,9,10,17,26,27,28,29,],[10,11,17,17,17,17,17,17,17,]),'NUM':([9,10,17,26,27,28,29,],[16,16,16,16,16,16,16,]),'STRING':([10,],[20,]),'DOT':([12,13,14,15,16,31,32,33,34,35,36,37,38,39,40,],[22,23,-18,25,-17,41,42,43,44,-12,-13,-14,-15,-16,-19,]),'COMMA':([12,13,35,],[-11,24,-12,]),'PLUS':([14,15,16,18,19,30,36,37,38,39,40,],[-18,26,-17,26,-18,26,-13,-14,-15,-16,-19,]),'MINUS':([14,15,16,18,19,30,36,37,38,39,40,],[-18,27,-17,27,-18,27,-13,-14,-15,-16,-19,]),'TIMES':([14,15,16,18,19,30,36,37,38,39,40,],[-18,28,-17,28,-18,28,28,28,-15,-16,-19,]),'DIVIDE':([14,15,16,18,19,30,36,37,38,39,40,],[-18,29,-17,29,-18,29,29,29,-15,-16,-19,]),'RPAREN':([14,16,18,19,20,21,30,36,37,38,39,40,],[-18,-17,31,32,33,34,40,-13,-14,-15,-16,-19,]),}
 
 _lr_action = {}
 for _k, _v in _lr_action_items.items():
@@ -17,7 +17,7 @@ for _k, _v in _lr_action_items.items():
       _lr_action[_x][_k] = _y
 del _lr_action_items
 
-_lr_goto_items = {'program':([0,],[1,]),'commands':([0,],[2,]),'command':([0,2,],[3,7,]),'expression':([8,9,14,20,21,22,23,],[12,15,24,29,30,31,32,]),}
+_lr_goto_items = {'program':([0,],[1,]),'commands':([0,],[2,]),'command':([0,2,],[3,8,]),'id_list':([7,],[13,]),'expression':([9,10,17,26,27,28,29,],[15,18,30,36,37,38,39,]),}
 
 _lr_goto = {}
 for _k, _v in _lr_goto_items.items():
@@ -27,19 +27,23 @@ for _k, _v in _lr_goto_items.items():
 del _lr_goto_items
 _lr_productions = [
   ("S' -> program","S'",1,None,None,None),
-  ('program -> commands','program',1,'p_program','parser.py',15),
-  ('commands -> commands command','commands',2,'p_commands_multiple','parser.py',19),
-  ('commands -> command','commands',1,'p_commands_multiple','parser.py',20),
-  ('command -> ID ASSIGN expression DOT','command',4,'p_command_assign','parser.py',27),
-  ('command -> ESCREVA LPAREN expression RPAREN DOT','command',5,'p_command_print_expr','parser.py',32),
-  ('command -> ESCREVA LPAREN ID RPAREN DOT','command',5,'p_command_print_id','parser.py',37),
-  ('command -> ESCREVA LPAREN STRING RPAREN DOT','command',5,'p_command_print_string','parser.py',45),
-  ('command -> LEIA LPAREN ID RPAREN DOT','command',5,'p_command_input','parser.py',51),
-  ('expression -> expression PLUS expression','expression',3,'p_expression_binop','parser.py',60),
-  ('expression -> expression MINUS expression','expression',3,'p_expression_binop','parser.py',61),
-  ('expression -> expression TIMES expression','expression',3,'p_expression_binop','parser.py',62),
-  ('expression -> expression DIVIDE expression','expression',3,'p_expression_binop','parser.py',63),
-  ('expression -> NUM','expression',1,'p_expression_num','parser.py',70),
-  ('expression -> ID','expression',1,'p_expression_id','parser.py',74),
-  ('expression -> LPAREN expression RPAREN','expression',3,'p_expression_group','parser.py',82),
+  ('program -> commands','program',1,'p_program','sintatico.py',16),
+  ('commands -> commands command','commands',2,'p_commands_multiple','sintatico.py',20),
+  ('commands -> command','commands',1,'p_commands_multiple','sintatico.py',21),
+  ('command -> ID ASSIGN expression DOT','command',4,'p_command_assign','sintatico.py',28),
+  ('command -> ESCREVA LPAREN expression RPAREN DOT','command',5,'p_command_print_expr','sintatico.py',33),
+  ('command -> ESCREVA LPAREN ID RPAREN DOT','command',5,'p_command_print_id','sintatico.py',38),
+  ('command -> ESCREVA LPAREN STRING RPAREN DOT','command',5,'p_command_print_string','sintatico.py',46),
+  ('command -> LEIA LPAREN ID RPAREN DOT','command',5,'p_command_input','sintatico.py',51),
+  ('command -> DECLARE ID DOT','command',3,'p_command_declare_single','sintatico.py',60),
+  ('command -> DECLARE id_list DOT','command',3,'p_command_declare_list','sintatico.py',64),
+  ('id_list -> ID','id_list',1,'p_id_list_first','sintatico.py',68),
+  ('id_list -> id_list COMMA ID','id_list',3,'p_id_list_more','sintatico.py',72),
+  ('expression -> expression PLUS expression','expression',3,'p_expression_binop','sintatico.py',76),
+  ('expression -> expression MINUS expression','expression',3,'p_expression_binop','sintatico.py',77),
+  ('expression -> expression TIMES expression','expression',3,'p_expression_binop','sintatico.py',78),
+  ('expression -> expression DIVIDE expression','expression',3,'p_expression_binop','sintatico.py',79),
+  ('expression -> NUM','expression',1,'p_expression_num','sintatico.py',86),
+  ('expression -> ID','expression',1,'p_expression_id','sintatico.py',90),
+  ('expression -> LPAREN expression RPAREN','expression',3,'p_expression_group','sintatico.py',98),
 ]
